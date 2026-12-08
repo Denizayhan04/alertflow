@@ -4,6 +4,7 @@ import { api } from '../../api/client'
 import { ErrorBox, FieldError } from '../../components/ui'
 import { useToast } from '../../components/toastContext'
 import { t } from '../../i18n'
+import { HelpLabel } from '../../components/HelpLabel'
 
 /** Servis ekleme/düzenleme formu (FR-4.13.1). `service` verilirse düzenler. */
 export function ServiceForm({ service, onDone }) {
@@ -64,8 +65,8 @@ export function ServiceForm({ service, onDone }) {
           <FieldError error={save.error} name="teamId" />
         </div>
         <div className="field">
-          <label htmlFor="svc-type">{t('services.integrationType')}</label>
-          <select id="svc-type" value={form.integrationType} onChange={set('integrationType')}>
+          <HelpLabel htmlFor="svc-type" label={t('services.integrationType')} help={t('help.integrationType')} />
+          <select id="svc-type" aria-describedby="svc-type-help" value={form.integrationType} onChange={set('integrationType')}>
             <option value="ALERTMANAGER">{t('integration.ALERTMANAGER')}</option>
             <option value="GENERIC">{t('integration.GENERIC')}</option>
           </select>

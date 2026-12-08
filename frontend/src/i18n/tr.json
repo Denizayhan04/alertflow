@@ -353,5 +353,12 @@
   "subscription.unsubscribeTitle": "Abonelikten çık",
   "subscription.unsubscribeIntro": "{email} adresine giden durum bildirimlerini durdurmak için aşağıdaki düğmeye basın. Adresiniz sistemden silinir.",
   "subscription.unsubscribe": "Abonelikten çık",
-  "subscription.unsubscribed": "Abonelikten çıktınız. E-posta adresiniz silindi."
+  "subscription.unsubscribed": "Abonelikten çıktınız. E-posta adresiniz silindi.",
+  "help.button": "{label} için yardım",
+  "help.policyWait": "Bu kademede kimse üstlenmezse bir sonraki kademeye geçmeden önce beklenecek süre. 1 ile 60 dakika arası.",
+  "help.policyRepeat": "Son kademe yanıtsız kalırsa aynı kişilere kaç kez daha bildirim gideceği. 0 ile 5 arası; 0 tekrar yok demektir.",
+  "help.handover": "Nöbetin her hafta bir sonraki üyeye geçtiği gün ve saat (Türkiye saati). Varsayılan Pazartesi 09:00.",
+  "help.swap": "Bu aralıkta rotasyondaki nöbetçinin yerine seçilen kişi nöbet tutar. Bitiş başlangıçtan sonra ve gelecekte olmalı; başka bir takasla çakışamaz.",
+  "help.integrationType": "Alertmanager: Prometheus Alertmanager'ın webhook biçimi. Genel webhook: kendi sisteminizden gönderilen basit JSON (dedupKey, title, severity, status).",
+  "help.dueDate": "Önlemin tamamlanması beklenen tarih. Bugün veya sonrası olmalı."
 }

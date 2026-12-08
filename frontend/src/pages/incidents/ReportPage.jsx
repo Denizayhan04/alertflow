@@ -6,6 +6,7 @@ import { ErrorBox, FieldError } from '../../components/ui'
 import { useToast } from '../../components/toastContext'
 import { t } from '../../i18n'
 import { formatDateTime } from '../../utils/format'
+import { HelpLabel } from '../../components/HelpLabel'
 
 const emptyAction = { description: '', ownerUserId: '', dueDate: '' }
 
@@ -241,8 +242,8 @@ function ReportEditor({ number, data, onSaved }) {
             {fieldError(`actions[${n}].ownerUserId`)}
           </div>
           <div className="field">
-            <label htmlFor={`a-due-${n}`}>{t('report.dueDate')}</label>
-            <input id={`a-due-${n}`} type="date" value={a.dueDate} onChange={setAction(n, 'dueDate')} />
+            <HelpLabel htmlFor={`a-due-${n}`} label={t('report.dueDate')} help={t('help.dueDate')} />
+            <input id={`a-due-${n}`} aria-describedby={`a-due-${n}-help`} type="date" value={a.dueDate} onChange={setAction(n, 'dueDate')} />
             {fieldError(`actions[${n}].dueDate`)}
           </div>
           <div>

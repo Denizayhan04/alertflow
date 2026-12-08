@@ -1,38 +1,76 @@
 AlertFlow - Üçüncü Taraf Bileşen Bildirimleri (OR-6)
 =====================================================
 
-Bu dosya AlertFlow'un kullandığı açık kaynak bileşenlerin lisanslarını listeler.
-GPL, AGPL ve LGPL lisanslı bileşen kullanılmaz.
+Bu dosya AlertFlow'un kullandığı açık kaynak bileşenleri ve lisanslarını listeler.
+GPL, AGPL ve LGPL lisanslı kütüphane kullanılmaz. Birden çok lisans seçeneği sunan
+bileşenlerde hangi lisansla kullanıldığı yazılıdır.
 
-Faz 3'te bağımlılık listesinden tam metinlerle tamamlanacaktır.
+Liste 08.12.2026'da `./mvnw dependency:list -DincludeScope=runtime` ve
+`npm ls --omit=dev --all` çıktısından doğrulandı. Yeni bağımlılık eklendiğinde
+bu dosya güncellenir (PRD 15).
 
-Backend
--------
-- Spring Boot, Spring Framework, Spring Security, Spring Data (Apache License 2.0)
-- Hibernate ORM (Apache License 2.0)
-- Jackson (Apache License 2.0)
-- Flyway Community (Apache License 2.0)
+Lisans metinleri
+----------------
+- Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+- MIT License: https://opensource.org/license/mit
+- ISC License: https://opensource.org/license/isc-license-txt
+- BSD 2-Clause / 3-Clause: https://opensource.org/license/bsd-2-clause , https://opensource.org/license/bsd-3-clause
+- Eclipse Public License 1.0 / 2.0: https://www.eclipse.org/legal/epl-v10.html , https://www.eclipse.org/legal/epl-2.0/
+- Eclipse Distribution License 1.0 (BSD-3-Clause): https://www.eclipse.org/org/documents/edl-v10.php
+- Mozilla Public License 2.0: https://www.mozilla.org/MPL/2.0/
+- SIL Open Font License 1.1: backend/src/main/resources/fonts/OFL.txt
+- PostgreSQL License: https://www.postgresql.org/about/licence/
+
+Backend (uygulama JAR'ına girenler)
+-----------------------------------
+- Spring Boot, Spring Framework, Spring Security, Spring Data JPA (Apache License 2.0)
+- Apache Tomcat Embed (Apache License 2.0)
+- Hibernate ORM, Hibernate Models, Hibernate Validator (Apache License 2.0)
+- JBoss Logging (Apache License 2.0)
+- Byte Buddy (Apache License 2.0)
+- ANTLR 4 Runtime (BSD-3-Clause)
+- HikariCP (Apache License 2.0)
+- Jackson 3 (tools.jackson) ve jackson-annotations (Apache License 2.0)
+- SnakeYAML (Apache License 2.0)
+- Flyway Community ve flyway-database-postgresql (Apache License 2.0)
 - Quartz Scheduler (Apache License 2.0)
-- Apache PDFBox (Apache License 2.0)
-- Noto Sans yazı tipi, regular ve bold (SIL Open Font License 1.1; metin: backend/src/main/resources/fonts/OFL.txt)
+- Apache PDFBox ve Apache Commons (Apache License 2.0)
+- Noto Sans yazı tipi, regular ve bold (SIL Open Font License 1.1)
 - PostgreSQL JDBC Driver (BSD-2-Clause)
-- springdoc-openapi (Apache License 2.0)
+- springdoc-openapi, Swagger Core, Swagger UI WebJar (Apache License 2.0)
 - Caffeine (Apache License 2.0)
 - Bucket4j (Apache License 2.0)
-- Thymeleaf, thymeleaf-spring6 (Apache License 2.0, e-posta şablonları)
-- Eclipse Angus Mail, Jakarta Mail API (Eclipse Public License 2.0 veya BSD-3-Clause seçeneğiyle kullanılır)
-- Testcontainers (MIT, yalnızca test)
-- JaCoCo (Eclipse Public License 2.0, yalnızca build)
-- ArchUnit (Apache License 2.0, yalnızca test)
+- Thymeleaf, thymeleaf-spring6, AttoParser, unbescape (Apache License 2.0)
+- Eclipse Angus Mail, Jakarta Mail, Jakarta Activation (EPL 2.0 veya EDL 1.0 seçeneğiyle kullanılır)
+- Jakarta Persistence, Transaction, Validation, Annotation, Inject API (EPL 2.0 / Apache License 2.0)
+- Jakarta XML Binding, GlassFish JAXB Runtime, istack (EDL 1.0, BSD-3-Clause seçeneğiyle kullanılır)
+- AspectJ Weaver (Eclipse Public License 2.0)
+- Micrometer, HdrHistogram (Apache License 2.0; HdrHistogram BSD-2-Clause / CC0)
+- SLF4J (MIT)
+- Logback (EPL 1.0 ve LGPL 2.1 ikili lisans; EPL 1.0 seçeneğiyle kullanılır)
+- Log4j API, log4j-to-slf4j köprüsü (Apache License 2.0)
+- Apache Commons Logging (Apache License 2.0)
+- JSpecify, Error Prone Annotations (Apache License 2.0)
+- Checker Framework Qualifiers (MIT)
 
-Frontend
---------
-- React, React DOM (MIT)
-- React Router (MIT)
+Backend (yalnızca test ve derleme; dağıtılmaz)
+----------------------------------------------
+- Spring Boot test başlatıcıları, JUnit 5, AssertJ, Mockito, Awaitility (EPL 2.0 / Apache License 2.0 / MIT)
+- Testcontainers (MIT)
+- ArchUnit (Apache License 2.0)
+- JaCoCo (Eclipse Public License 2.0)
+
+Frontend (tarayıcıya gönderilen paket)
+--------------------------------------
+- React, React DOM, scheduler (MIT)
+- React Router, @remix-run/route-pattern, cookie-es (MIT)
 - TanStack Query (MIT)
 - lucide-react (ISC)
-- Vite, Vitest, Testing Library, ESLint, jsdom (MIT, yalnızca geliştirme)
-- axe-core (Mozilla Public License 2.0, yalnızca test; değiştirilmeden kullanılır, dağıtılan pakete girmez)
+
+Frontend (yalnızca geliştirme ve test; dağıtılmaz)
+--------------------------------------------------
+- Vite, @vitejs/plugin-react, Vitest, Testing Library, ESLint ve eklentileri, globals, jsdom (MIT)
+- axe-core (Mozilla Public License 2.0; değiştirilmeden yalnızca testte kullanılır)
 
 Kurulum imajları (deploy/docker-compose.yml)
 --------------------------------------------
@@ -42,3 +80,8 @@ Bunlar kaynak koda bağlanan kütüphaneler değil, ayrı süreç olarak çalı�
 - Nginx (BSD 2-Clause)
 - Certbot (Apache License 2.0)
 - Node.js 22 ve Maven 3.9 (yalnızca imaj derlemesinde; MIT, Apache License 2.0)
+
+Geliştirici ölçüm araçları (projeye bağlanmaz, dağıtılmaz)
+----------------------------------------------------------
+- k6 (AGPL-3.0; scripts/k6 betiklerini çalıştıran ayrı araç, PRD PERF-4/5/6)
+- Lighthouse (Apache License 2.0; npx ile çalıştırılır)

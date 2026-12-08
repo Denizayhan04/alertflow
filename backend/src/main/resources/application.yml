@@ -10,10 +10,8 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate
-    properties:
-      hibernate:
-        jdbc:
-          time_zone: UTC
+    # hibernate.jdbc.time_zone kullanılmaz: Instant alanları zaten UTC saklanır; ayar LocalTime (devir saati)
+    # değerlerini JVM saat dilimine göre kaydırıyordu (Europe/Istanbul'da 09:00 -> 07:00).
   flyway:
     enabled: true
   quartz:

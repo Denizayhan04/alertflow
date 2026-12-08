@@ -1,0 +1,17 @@
+# Geliştirme profili: deploy/docker-compose.dev.yml ile (PostgreSQL 5433, Mailpit 1025)
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:alertflow}
+    username: ${DB_USER:alertflow}
+    password: ${DB_PASSWORD:alertflow}
+
+logging:
+  structured:
+    format:
+      console: ""
+
+alertflow:
+  docs-public: true
+  initial-admin:
+    email: ${INITIAL_ADMIN_EMAIL:admin@alertflow.local}
+    password: ${INITIAL_ADMIN_PASSWORD:Yonetici2026}

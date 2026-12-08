@@ -1,0 +1,29 @@
+AlertFlow - Üçüncü Taraf Bileşen Bildirimleri (OR-6)
+=====================================================
+
+Bu dosya AlertFlow'un kullandığı açık kaynak bileşenlerin lisanslarını listeler.
+GPL, AGPL ve LGPL lisanslı bileşen kullanılmaz.
+
+Faz 3'te bağımlılık listesinden tam metinlerle tamamlanacaktır.
+
+Backend
+-------
+- Spring Boot, Spring Framework, Spring Security, Spring Data (Apache License 2.0)
+- Hibernate ORM (Apache License 2.0)
+- Jackson (Apache License 2.0)
+- Flyway Community (Apache License 2.0)
+- Quartz Scheduler (Apache License 2.0)
+- PostgreSQL JDBC Driver (BSD-2-Clause)
+- springdoc-openapi (Apache License 2.0)
+- Caffeine (Apache License 2.0)
+- Bucket4j (Apache License 2.0)
+- Testcontainers (MIT, yalnızca test)
+- JaCoCo (Eclipse Public License 2.0, yalnızca build)
+
+Frontend
+--------
+- React, React DOM (MIT)
+- React Router (MIT)
+- TanStack Query (MIT)
+- lucide-react (ISC)
+- Vite, Vitest, Testing Library, ESLint, jsdom (MIT, yalnızca geliştirme)

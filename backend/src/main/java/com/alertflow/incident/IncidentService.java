@@ -102,6 +102,17 @@ public class IncidentService {
 		return this.incidents.findById(id);
 	}
 
+	/** FR-4.7.7: {@code before} öncesinde kapanmış, üstlenilmiş ve rapor hatırlatması gitmemiş olaylar. */
+	@Transactional(readOnly = true)
+	public List<Incident> reportReminderCandidates(Instant before) {
+		return this.incidents.findReportReminderCandidates(before);
+	}
+
+	@Transactional
+	public void markReportReminderSent(long incidentId) {
+		this.incidents.markReportReminderSent(incidentId);
+	}
+
 	/** Yükseltme adımı için satırı kilitleyerek okur (FR-4.4.6); çağıranın transaction'ı içinde. */
 	@Transactional
 	public Optional<Incident> lockForEscalation(long id) {

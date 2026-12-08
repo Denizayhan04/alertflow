@@ -71,6 +71,9 @@ public class Incident {
 	@Column(name = "opened_at", nullable = false, updatable = false)
 	private Instant openedAt;
 
+	@Column(name = "report_reminder_sent", nullable = false)
+	private boolean reportReminderSent;
+
 	@Column(name = "source_resolved_at")
 	private Instant sourceResolvedAt;
 

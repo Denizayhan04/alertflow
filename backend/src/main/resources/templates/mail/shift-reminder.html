@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<body style="font-family: Arial, sans-serif; color: #1b1f24;">
+<p>Merhaba <span th:text="${firstName}">Ad</span>,</p>
+<p><span th:text="${teamName}">Ekip</span> ekibindeki nöbetiniz yaklaşık 24 saat sonra başlıyor.</p>
+<p>Başlangıç: <strong th:text="${start}">başlangıç</strong><br>Bitiş: <strong th:text="${end}">bitiş</strong></p>
+<p><a th:href="${link}">Nöbet takvimini görüntüle</a></p>
+</body>
+</html>

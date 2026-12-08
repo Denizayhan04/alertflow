@@ -111,6 +111,26 @@ public class OnCallService implements UserCleanup, TeamMembershipCleanup {
 		return result;
 	}
 
+	/** FR-4.11.8: (from, to] aralığında başlayan, nöbetçisi olan vardiyalar; ekip kimliğine göre. */
+	@Transactional(readOnly = true)
+	Map<Team, List<OnCallCalculator.Segment>> shiftsStartingBetween(Instant from, Instant to) {
+		Instant now = this.clock.instant();
+		Map<Team, List<OnCallCalculator.Segment>> result = new java.util.LinkedHashMap<>();
+		for (Team team : this.teams.list()) {
+			List<OnCallCalculator.RotationSpec> versions = specs(team.getId());
+			List<OnCallCalculator.SwapSpec> swapSpecs = swapSpecs(team.getId());
+			List<OnCallCalculator.Segment> starting = OnCallCalculator
+				.segments(versions, swapSpecs, now, to.plusSeconds(1), activeAmong(versions, swapSpecs))
+				.stream()
+				.filter(s -> s.userId() != null && s.start().isAfter(from) && !s.start().isAfter(to))
+				.toList();
+			if (!starting.isEmpty()) {
+				result.put(team, starting);
+			}
+		}
+		return result;
+	}
+
 	/** FR-4.11.5: şu anki nöbetçi ve önümüzdeki haftaların takvimi. */
 	@Transactional(readOnly = true)
 	Schedule schedule(long teamId, int weeks) {

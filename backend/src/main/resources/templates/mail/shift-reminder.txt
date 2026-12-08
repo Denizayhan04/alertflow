@@ -1,0 +1,8 @@
+Merhaba [(${firstName})],
+
+[(${teamName})] ekibindeki nöbetiniz yaklaşık 24 saat sonra başlıyor.
+
+Başlangıç: [(${start})]
+Bitiş: [(${end})]
+
+Nöbet takvimi: [(${link})]

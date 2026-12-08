@@ -602,3 +602,7 @@ dialog.dialog {
 .status-card p {
   overflow-wrap: anywhere;
 }
+
+.pre-line {
+  white-space: pre-line;
+}

@@ -14,7 +14,7 @@ import com.alertflow.common.config.AlertFlowProperties;
  * Giriş istek sınırı: IP başına dakikada 10 (IF-16, SEC-10). Tek sunucu olduğu için bellek içi.
  */
 @Component
-class LoginRateLimiter {
+public class LoginRateLimiter {
 
 	private final Cache<String, Bucket> buckets = Caffeine.newBuilder()
 		.expireAfterAccess(Duration.ofMinutes(10))
@@ -35,7 +35,7 @@ class LoginRateLimiter {
 	}
 
 	/** Testler için: tüm sayaçları sıfırlar. */
-	void reset() {
+	public void reset() {
 		this.buckets.invalidateAll();
 	}
 

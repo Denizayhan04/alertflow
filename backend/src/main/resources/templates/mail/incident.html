@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<body style="font-family: Arial, sans-serif; color: #1b1f24;">
+<p>Merhaba <span th:text="${firstName}">Ad</span>,</p>
+<p>Üstlenilmeyi bekleyen bir olay var.</p>
+<table style="border-collapse: collapse;">
+  <tr><td style="padding:2px 12px 2px 0;color:#545d69;">Olay</td><td th:text="${number}">OLY-1</td></tr>
+  <tr><td style="padding:2px 12px 2px 0;color:#545d69;">Servis</td><td th:text="${service}">Servis</td></tr>
+  <tr><td style="padding:2px 12px 2px 0;color:#545d69;">Önem</td><td th:text="${severity}">KRİTİK</td></tr>
+  <tr><td style="padding:2px 12px 2px 0;color:#545d69;">Başlık</td><td th:text="${title}">Başlık</td></tr>
+  <tr><td style="padding:2px 12px 2px 0;color:#545d69;">Açılış</td><td th:text="${openedAt}">21.12.2026 03:14</td></tr>
+  <tr><td style="padding:2px 12px 2px 0;color:#545d69;">Kademe</td><td th:text="${level}">1</td></tr>
+</table>
+<p><a th:href="${ackLink}" style="background:#1d4ed8;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;">Olayı Üstlen</a></p>
+<p><a th:href="${panelLink}">Olayı panelde görüntüle</a></p>
+<p style="color:#545d69;font-size:13px;">Üstlenme bağlantısı 60 dakika geçerlidir ve tek kullanımlıktır.</p>
+</body>
+</html>

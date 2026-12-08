@@ -8,6 +8,7 @@ import java.time.Clock;
 import java.util.Base64;
 import java.util.HexFormat;
 import java.util.List;
+import java.util.Optional;
 import java.util.Map;
 
 import org.springframework.context.ApplicationEventPublisher;
@@ -136,6 +137,18 @@ public class ServiceAdminService {
 	}
 
 	/** FR-4.13.3: veritabanında yalnızca SHA-256 hex özeti. */
+	/** FR-4.2.3, FR-4.13.7: webhook anahtarının özetiyle aktif servisi bulur. */
+	@Transactional(readOnly = true)
+	public Optional<MonitoredService> findActiveByKey(String rawKey) {
+		return this.services.findByKeyHashAndActiveTrue(sha256Hex(rawKey));
+	}
+
+	/** BR-9: incident paketinin hesapladığı servis durumu. */
+	@Transactional
+	public void setStatus(long serviceId, ServiceStatus status) {
+		this.services.findById(serviceId).ifPresent(s -> s.setStatus(status));
+	}
+
 	public static String sha256Hex(String value) {
 		try {
 			MessageDigest digest = MessageDigest.getInstance("SHA-256");

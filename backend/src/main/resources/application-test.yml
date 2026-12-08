@@ -7,3 +7,6 @@ logging:
 alertflow:
   escalation:
     seconds-per-minute: 1
+  notification:
+    smtp-retry-seconds: 1
+  signing-secret: test-imza-anahtari

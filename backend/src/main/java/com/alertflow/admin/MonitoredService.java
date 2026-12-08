@@ -92,6 +92,10 @@ public class MonitoredService {
 		this.active = active;
 	}
 
+	void setStatus(ServiceStatus status) {
+		this.status = status;
+	}
+
 	public Long getId() {
 		return this.id;
 	}

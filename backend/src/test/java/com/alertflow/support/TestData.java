@@ -3,6 +3,8 @@ package com.alertflow.support;
 import java.sql.Timestamp;
 import java.util.Locale;
 
+import org.quartz.Scheduler;
+import org.quartz.SchedulerException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -21,11 +23,15 @@ public class TestData {
 
 	private final CapturingMailSender mail;
 
+	private final Scheduler scheduler;
+
 	private String passwordHash;
 
 	private String tables;
 
-	TestData(JdbcTemplate jdbc, PasswordEncoder encoder, MutableClock clock, CapturingMailSender mail) {
+	TestData(JdbcTemplate jdbc, PasswordEncoder encoder, MutableClock clock, CapturingMailSender mail,
+			Scheduler scheduler) {
+		this.scheduler = scheduler;
 		this.jdbc = jdbc;
 		this.encoder = encoder;
 		this.clock = clock;
@@ -35,6 +41,16 @@ public class TestData {
 	/** Uygulama tablolarını (Flyway ve Quartz hariç) boşaltır, saati ve gelen kutusunu sıfırlar. */
 	public void reset() {
 		this.clock.set(TestSupportConfiguration.START);
+		try {
+			// Önceki testin bekleyen yükseltme işleri bu testin verisine dokunmasın.
+			this.scheduler.clear();
+			if (this.scheduler.isInStandbyMode()) {
+				this.scheduler.start();
+			}
+		}
+		catch (SchedulerException ex) {
+			throw new IllegalStateException(ex);
+		}
 		this.mail.clear();
 		if (this.tables == null) {
 			this.tables = String.join(", ", this.jdbc.queryForList("""
@@ -43,6 +59,7 @@ public class TestData {
 					""", String.class));
 		}
 		this.jdbc.execute("truncate " + this.tables + " restart identity cascade");
+		this.jdbc.execute("alter sequence incident_number_seq restart");
 	}
 
 	public long team(String name, long... memberIds) {
@@ -52,6 +69,27 @@ public class TestData {
 			this.jdbc.update("insert into team_member (team_id, user_id) values (?, ?)", id, m);
 		}
 		return id;
+	}
+
+	public void rename(long userId, String firstName, String lastName) {
+		this.jdbc.update("update app_user set first_name = ?, last_name = ? where id = ?", firstName, lastName, userId);
+	}
+
+	/** Pazartesi 09:00 devirli rotasyon; {@code startDate} bir Pazartesi olmalı. */
+	public void rotation(long teamId, String startDate, long... members) {
+		Long id = this.jdbc.queryForObject("""
+				insert into rotation_version (team_id, handover_day, handover_time, start_date, effective_from)
+				values (?, 1, '09:00', ?::date, '2026-01-01T00:00:00Z') returning id""", Long.class, teamId, startDate);
+		for (int i = 0; i < members.length; i++) {
+			this.jdbc.update("insert into rotation_member (rotation_version_id, position, user_id) values (?, ?, ?)", id, i,
+					members[i]);
+		}
+	}
+
+	public void swap(long teamId, String startsAt, String endsAt, long replacement) {
+		this.jdbc.update("""
+				insert into shift_swap (team_id, starts_at, ends_at, replacement_user_id, created_at)
+				values (?, ?::timestamptz, ?::timestamptz, ?, now())""", teamId, startsAt, endsAt, replacement);
 	}
 
 	public JdbcTemplate jdbc() {

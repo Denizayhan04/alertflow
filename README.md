@@ -33,6 +33,16 @@ cd backend && SERVER_PORT=8081 ./mvnw spring-boot:run -Dspring-boot.run.profiles
 cd frontend && ALERTFLOW_API_URL=http://localhost:8081 npm run dev
 ```
 
+### Deneme alarmı
+
+Dev profilinde `ESCALATION_SECONDS_PER_MINUTE=1` varsayılandır: politikadaki 1 dakika 1 saniye sürer. Yönetim panelinde bir servis oluşturup anahtarını aldıktan sonra:
+
+```bash
+./scripts/test-alarm.sh http://localhost:8080 <servis-anahtarı> critical firing
+```
+
+Argümanlar: `<base_url> <anahtar> [critical|warning|info] [firing|resolved] [fingerprint]`. Aynı fingerprint ile `resolved` göndermek yükseltmeyi durdurur. Giden e-postalar Mailpit'te görünür: http://localhost:8025
+
 ## Testler
 
 ```bash

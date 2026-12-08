@@ -1,0 +1,5 @@
+Merhaba [(${firstName})],
+
+[(${number})]: [(${body})]
+
+Olayı görüntüle: [(${link})]

@@ -305,7 +305,7 @@ class AdminIntegrationTest {
 	}
 
 	@Test
-	@DisplayName("FR-4.12.1 FR-4.12.3 FR-4.12.4 FR-4.12.5 FR-4.12.8 kural doğrulaması ve tek kademe onayı")
+	@DisplayName("FR-4.12.1 FR-4.12.3 FR-4.12.4 FR-4.12.5 FR-4.12.8 kural doğrulaması, eksik sayılar 400 ve tek kademe onayı")
 	void policyValidation() throws Exception {
 		long sup = this.data.user("sup@example.com", Role.SUPERVISOR);
 		long nm = this.data.user("nm@example.com", Role.ON_CALL_ENGINEER);
@@ -328,6 +328,15 @@ class AdminIntegrationTest {
 		MvcResult notSup = this.admin.put(url, """
 				{"finalLevelRepeatCount":3,"levels":[{"waitMinutes":5},{"waitMinutes":5,"targetUserIds":[%d]}]}""".formatted(nm));
 		assertThat(notSup.getResponse().getStatus()).isEqualTo(400);
+
+		MvcResult missingWait = this.admin.put(url, """
+				{"finalLevelRepeatCount":3,"levels":[{}]}""");
+		assertThat(missingWait.getResponse().getStatus()).isEqualTo(400);
+		assertThat(body(missingWait)).contains("waitMinutes");
+		MvcResult missingRepeat = this.admin.put(url, """
+				{"levels":[{"waitMinutes":5}],"confirmSingleLevel":true}""");
+		assertThat(missingRepeat.getResponse().getStatus()).isEqualTo(400);
+		assertThat(body(missingRepeat)).contains("finalLevelRepeatCount");
 
 		MvcResult single = this.admin.put(url, """
 				{"finalLevelRepeatCount":0,"levels":[{"waitMinutes":10}]}""");

@@ -26,6 +26,9 @@ spring:
       org.quartz.jobStore.driverDelegateClass: org.quartz.impl.jdbcjobstore.PostgreSQLDelegate
       org.quartz.jobStore.isClustered: false
       org.quartz.jobStore.misfireThreshold: 10000
+      # Olay transaction'ı commit olmadan gelen "yeni tetikleyici" sinyali boşa gider; zamanlayıcı en geç 1 sn
+      # içinde yeniden bakar (varsayılan 30 sn). S1 (10 sn) ve PERF-2 için.
+      org.quartz.scheduler.idleWaitTime: 1000
       org.quartz.threadPool.threadCount: 5
   jackson:
     time-zone: Europe/Istanbul
@@ -91,6 +94,8 @@ alertflow:
     password: ${INITIAL_ADMIN_PASSWORD:}
   escalation:
     seconds-per-minute: ${ESCALATION_SECONDS_PER_MINUTE:60}
+  notification:
+    smtp-retry-seconds: 60
   security:
     cookie-secure: false
     login-rate-limit-per-minute: 10

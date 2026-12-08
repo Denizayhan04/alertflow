@@ -1,0 +1,15 @@
+Merhaba [(${firstName})],
+
+Üstlenilmeyi bekleyen bir olay var.
+
+Olay: [(${number})]
+Servis: [(${service})]
+Önem: [(${severity})]
+Başlık: [(${title})]
+Açılış: [(${openedAt})]
+Kademe: [(${level})]
+
+Olayı Üstlen: [(${ackLink})]
+Olayı görüntüle: [(${panelLink})]
+
+Üstlenme bağlantısı 60 dakika geçerlidir ve tek kullanımlıktır.

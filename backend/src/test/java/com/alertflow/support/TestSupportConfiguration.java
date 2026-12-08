@@ -26,8 +26,8 @@ public class TestSupportConfiguration {
 	@Bean
 	TestData testData(org.springframework.jdbc.core.JdbcTemplate jdbc,
 			org.springframework.security.crypto.password.PasswordEncoder encoder, MutableClock clock,
-			CapturingMailSender mail) {
-		return new TestData(jdbc, encoder, clock, mail);
+			CapturingMailSender mail, org.quartz.Scheduler scheduler) {
+		return new TestData(jdbc, encoder, clock, mail, scheduler);
 	}
 
 }

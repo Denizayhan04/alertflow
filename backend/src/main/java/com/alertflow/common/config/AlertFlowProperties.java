@@ -15,6 +15,7 @@ public record AlertFlowProperties(
 		boolean docsPublic,
 		InitialAdmin initialAdmin,
 		Escalation escalation,
+		Notification notification,
 		Security security,
 		Retention retention) {
 
@@ -22,6 +23,10 @@ public record AlertFlowProperties(
 	}
 
 	public record Escalation(int secondsPerMinute) {
+	}
+
+	/** PRD 6.6: SMTP hatasında tek yeniden deneme gecikmesi (D12). */
+	public record Notification(int smtpRetrySeconds) {
 	}
 
 	public record Security(boolean cookieSecure, int loginRateLimitPerMinute, int maxFailedLogins,

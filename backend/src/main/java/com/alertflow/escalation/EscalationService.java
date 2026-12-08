@@ -97,7 +97,7 @@ public class EscalationService {
 
 	/** Transaction içinde: alıcılar, PENDING bildirimler, zaman çizelgesi ve sonraki iş. Gönderim çağıranda. */
 	private List<Long> prepareLevel(long incidentId, int level, int attempt) {
-		Incident incident = this.incidents.find(incidentId).orElse(null);
+		Incident incident = this.incidents.lockForEscalation(incidentId).orElse(null);
 		if (incident == null || !incident.isEscalating() || incident.getPolicySnapshot() == null) {
 			return List.of();
 		}
@@ -152,7 +152,7 @@ public class EscalationService {
 	}
 
 	void finalizeUnanswered(long incidentId) {
-		this.tx.executeWithoutResult(status -> this.incidents.find(incidentId)
+		this.tx.executeWithoutResult(status -> this.incidents.lockForEscalation(incidentId)
 			.filter(Incident::isEscalating)
 			.ifPresent(this::markUnanswered));
 	}

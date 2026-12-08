@@ -102,6 +102,12 @@ public class IncidentService {
 		return this.incidents.findById(id);
 	}
 
+	/** Yükseltme adımı için satırı kilitleyerek okur (FR-4.4.6); çağıranın transaction'ı içinde. */
+	@Transactional
+	public Optional<Incident> lockForEscalation(long id) {
+		return this.incidents.lockById(id);
+	}
+
 	@Transactional
 	public void setPolicySnapshot(long incidentId, String json) {
 		this.incidents.findById(incidentId).ifPresent(i -> i.setPolicySnapshot(json));

@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<body style="font-family: Arial, sans-serif; color: #1b1f24;">
+<p>Merhaba <span th:text="${firstName}">Ad</span>,</p>
+<p><span th:text="${teamName}">Ekip</span> ekibinin nöbet takviminde bir takas tanımlandı.</p>
+<p>Aralık: <strong th:text="${range}">aralık</strong><br>Nöbeti devralan: <strong th:text="${replacementName}">kişi</strong></p>
+<p><a th:href="${link}">Nöbet takvimini görüntüle</a></p>
+</body>
+</html>

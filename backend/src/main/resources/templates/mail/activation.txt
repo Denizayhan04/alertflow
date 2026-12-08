@@ -1,0 +1,5 @@
+Merhaba [(${firstName})],
+
+AlertFlow'da sizin için bir hesap oluşturuldu. Hesabınızı etkinleştirmek ve parolanızı belirlemek için aşağıdaki bağlantıyı açın. Bağlantı 48 saat geçerlidir ve tek kullanımlıktır.
+
+[(${link})]

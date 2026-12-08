@@ -1,0 +1,13 @@
+AlertFlow Kullanıcı Aydınlatma Metni (TASLAK - ekip tarafından gözden geçirilecektir)
+
+Bu sistemi kuran şirket, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusudur.
+
+İşlenen veriler: adınız, soyadınız, e-posta adresiniz, rolleriniz, isteğe bağlı olarak Telegram sohbet kimliğiniz, nöbet takvimi kayıtlarınız, olaylar üzerindeki işlemleriniz ve giriş kayıtlarınız (zaman ve IP adresi).
+
+Amaç: olay bildirimlerinin ve nöbet yönetiminin yürütülmesi, sistem güvenliğinin sağlanması.
+
+Saklama süreleri: hesap kapatıldıktan 30 gün sonra kişisel verileriniz anonimleştirilir; nöbet kayıtları 1 yıl, olay işlem kayıtları ve denetim izi 2 yıl, giriş kayıtları 90 gün saklanır.
+
+Telefon numarası toplanmaz. Verileriniz bildirim amacıyla yalnızca e-posta sağlayıcısına ve (bağladıysanız) Telegram'a iletilir.
+
+Kanun'un 11. maddesindeki haklarınız için sistem yöneticinize başvurabilirsiniz.

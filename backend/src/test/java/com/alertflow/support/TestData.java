@@ -19,17 +19,43 @@ public class TestData {
 
 	private final MutableClock clock;
 
+	private final CapturingMailSender mail;
+
 	private String passwordHash;
 
-	TestData(JdbcTemplate jdbc, PasswordEncoder encoder, MutableClock clock) {
+	private String tables;
+
+	TestData(JdbcTemplate jdbc, PasswordEncoder encoder, MutableClock clock, CapturingMailSender mail) {
 		this.jdbc = jdbc;
 		this.encoder = encoder;
 		this.clock = clock;
+		this.mail = mail;
 	}
 
+	/** Uygulama tablolarını (Flyway ve Quartz hariç) boşaltır, saati ve gelen kutusunu sıfırlar. */
 	public void reset() {
 		this.clock.set(TestSupportConfiguration.START);
-		this.jdbc.execute("truncate app_user, user_role, audit_log restart identity cascade");
+		this.mail.clear();
+		if (this.tables == null) {
+			this.tables = String.join(", ", this.jdbc.queryForList("""
+					select tablename from pg_tables where schemaname = 'public'
+					and tablename <> 'flyway_schema_history' and tablename not like 'qrtz%'
+					""", String.class));
+		}
+		this.jdbc.execute("truncate " + this.tables + " restart identity cascade");
+	}
+
+	public long team(String name, long... memberIds) {
+		Long id = this.jdbc.queryForObject("insert into team (name, created_at) values (?, ?) returning id", Long.class,
+				name, Timestamp.from(this.clock.instant()));
+		for (long m : memberIds) {
+			this.jdbc.update("insert into team_member (team_id, user_id) values (?, ?)", id, m);
+		}
+		return id;
+	}
+
+	public JdbcTemplate jdbc() {
+		return this.jdbc;
 	}
 
 	public long user(String email, Role... roles) {

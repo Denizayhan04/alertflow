@@ -2,14 +2,19 @@ package com.alertflow.admin;
 
 import java.time.Clock;
 import java.time.Duration;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Kullanıcı hesaplarına diğer paketlerin (ör. {@code auth}) eriştiği public servis arayüzü (PRD 4.1).
+ * Kullanıcı hesaplarına diğer paketlerin eriştiği public servis arayüzü (PRD 4.1).
  */
 @Service
 public class UserAccountService {
@@ -34,6 +39,16 @@ public class UserAccountService {
 	}
 
 	@Transactional(readOnly = true)
+	public Map<Long, User> findByIds(Collection<Long> ids) {
+		return this.repository.findByIdIn(ids).stream().collect(Collectors.toMap(User::getId, Function.identity()));
+	}
+
+	@Transactional(readOnly = true)
+	public List<User> findActiveByRole(Role role) {
+		return this.repository.findActiveByRole(role);
+	}
+
+	@Transactional(readOnly = true)
 	public boolean hasAnyUser() {
 		return this.repository.count() > 0;
 	}
@@ -48,6 +63,12 @@ public class UserAccountService {
 	@Transactional
 	public void recordSuccessfulLogin(long userId) {
 		this.repository.findById(userId).orElseThrow().registerSuccessfulLogin();
+	}
+
+	/** Etkinleştirme (FR-4.14.2, SEC-12): parola ve aydınlatma metni onayıyla hesap ACTIVE olur. */
+	@Transactional
+	public void activate(long userId, String passwordHash) {
+		this.repository.findById(userId).orElseThrow().activate(passwordHash, this.clock.instant());
 	}
 
 	/**

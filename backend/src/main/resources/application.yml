@@ -29,6 +29,17 @@ spring:
       org.quartz.threadPool.threadCount: 5
   jackson:
     time-zone: Europe/Istanbul
+    deserialization:
+      # Gövdede olmayan onay bayrakları (confirmGaps vb.) false sayılsın.
+      fail-on-null-for-primitives: false
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    default-encoding: UTF-8
+  thymeleaf:
+    check-template-location: false
   messages:
     basename: i18n/messages
     encoding: UTF-8
@@ -72,6 +83,7 @@ logging:
 
 alertflow:
   base-url: ${APP_BASE_URL:http://localhost:5173}
+  mail-from: ${MAIL_FROM:AlertFlow <bildirim@alertflow.local>}
   signing-secret: ${APP_SIGNING_SECRET:}
   docs-public: false
   initial-admin:

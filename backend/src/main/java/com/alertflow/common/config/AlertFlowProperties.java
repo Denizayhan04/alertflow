@@ -10,6 +10,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties(prefix = "alertflow")
 public record AlertFlowProperties(
 		String baseUrl,
+		String mailFrom,
 		String signingSecret,
 		boolean docsPublic,
 		InitialAdmin initialAdmin,

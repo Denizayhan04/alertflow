@@ -38,6 +38,14 @@ interface IncidentRepository extends JpaRepository<Incident, Long> {
 	@Query("update Incident i set i.status = com.alertflow.incident.IncidentStatus.ACKNOWLEDGED, i.acknowledgedAt = :at, i.acknowledgedBy = :userId where i.id = :id and i.status = com.alertflow.incident.IncidentStatus.TRIGGERED")
 	int acknowledge(long id, long userId, Instant at);
 
+	/** Durum sayfası (FR-4.9.4): servislerin impact'i olan açık olayları. */
+	@Query("select i from Incident i where i.serviceId in :serviceIds and i.status <> com.alertflow.incident.IncidentStatus.RESOLVED and i.impact is not null order by i.openedAt desc")
+	List<Incident> findOpenWithImpact(java.util.Collection<Long> serviceIds);
+
+	/** Durum sayfası (FR-4.9.5): verilen andan sonra kapatılanlar. */
+	@Query("select i from Incident i where i.serviceId in :serviceIds and i.status = com.alertflow.incident.IncidentStatus.RESOLVED and i.resolvedAt >= :since order by i.resolvedAt desc")
+	List<Incident> findResolvedSince(java.util.Collection<Long> serviceIds, Instant since);
+
 	/** Olay panosu: verilen durumlardaki olaylar, en yeni önce. */
 	@Query("select i from Incident i where i.status in :statuses order by i.openedAt desc, i.id desc")
 	Page<Incident> findByStatuses(List<IncidentStatus> statuses, Pageable pageable);
@@ -53,6 +61,10 @@ interface TimelineRepository extends JpaRepository<TimelineEntry, Long> {
 	List<TimelineEntry> findByIncidentIdOrderByOccurredAtAscIdAsc(long incidentId);
 
 	Optional<TimelineEntry> findFirstByIncidentIdAndPublicMessageIsNotNullOrderByIdDesc(long incidentId);
+
+	/** Kamuya açık mesajlar, yeniden eskiye (FR-4.9.4). */
+	List<TimelineEntry> findByIncidentIdInAndPublicMessageIsNotNullOrderByOccurredAtDescIdDesc(
+			java.util.Collection<Long> incidentIds);
 
 }
 

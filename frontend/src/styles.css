@@ -567,3 +567,38 @@ dialog.dialog {
   padding: var(--space-3) var(--space-4);
   font-size: 1.1rem;
 }
+
+/* Durum sayfası (PRD 10.3): mobil öncelikli, 360 px'de yatay kaydırma yok */
+.status-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.status-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.status-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.status-list li:last-child {
+  border-bottom: none;
+}
+
+.status-card p {
+  overflow-wrap: anywhere;
+}

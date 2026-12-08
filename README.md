@@ -4,7 +4,7 @@
 
 Ürün gereksinimleri: [docs/PRD.md](docs/PRD.md). Geliştirme kuralları: [CLAUDE.md](CLAUDE.md).
 
-> Bu README Faz 0 durumundadır. Prod kurulum (Docker Compose, HTTPS, yedekten dönüş) Faz 1-2'de eklenecek.
+> Yedekleme ve yedekten dönüş Faz 2'de eklenecek.
 
 ## Geliştirme ortamı
 
@@ -71,3 +71,43 @@ TELEGRAM_BOT_USERNAME=<bot kullanıcı adı, @ olmadan>
 Token boşsa Telegram kapalıdır ve bildirimler yalnızca e-postayla gider. Bot long polling kullanır; dışarıdan erişilebilir bir adres gerekmez. Bağlamak için panelde Hesabım > "Telegram'ı Bağla".
 
 API belgesi dev ortamında http://localhost:8080/api/docs adresindedir; prod'da yalnızca Sistem Yöneticisi erişir.
+
+## Prod kurulum (Docker Compose)
+
+Gereksinimler: Docker Engine ve Compose eklentisi kurulu, en az 4 GB belleği olan bir Linux sunucu; alan adınızın DNS kaydı bu sunucuyu gösteriyor; 80 ve 443 portları dışarıya açık.
+
+Sistemi kuran şirket, AlertFlow'da işlenen kişisel verilerin (kullanıcı ad-soyad, e-posta, Telegram sohbet kimliği, abone e-postaları) veri sorumlusudur (KVKK, OR-5).
+
+1. Depoyu sunucuya alın ve ortam dosyasını hazırlayın:
+
+   ```bash
+   cp .env.example .env
+   chmod 600 .env
+   ```
+
+   `.env` içinde en az şunları doldurun: `APP_BASE_URL` (`https://<alan adı>`), `DOMAIN`, `LETSENCRYPT_EMAIL`, `DB_PASSWORD`, `SMTP_*`, `MAIL_FROM`, `APP_SIGNING_SECRET` (`openssl rand -base64 48`), `INITIAL_ADMIN_EMAIL`, `INITIAL_ADMIN_PASSWORD`. Telegram isteğe bağlıdır. `APP_SIGNING_SECRET` 32 bayttan kısaysa ya da veritabanı boşken ilk yönetici bilgileri eksikse uygulama açılmaz.
+
+2. Kapsayıcıları başlatın (ilk derleme birkaç dakika sürer):
+
+   ```bash
+   docker compose --env-file .env -f deploy/docker-compose.yml up -d --build
+   ```
+
+   Nginx ilk açılışta geçici, kendinden imzalı bir sertifikayla başlar.
+
+3. Let's Encrypt sertifikasını alın:
+
+   ```bash
+   sh deploy/init-cert.sh
+   ```
+
+   certbot sertifikayı 12 saatte bir yenilemeyi dener; Nginx yenilenen sertifikayı 6 saatte bir yükler.
+
+4. `https://<alan adı>/giris` adresinden `INITIAL_ADMIN_EMAIL` ile girin. Yönetici oluştuktan sonra `INITIAL_ADMIN_PASSWORD` satırını `.env` dosyasından silebilirsiniz.
+
+Durum sayfası `https://<alan adı>/durum`, sağlık kontrolü `https://<alan adı>/actuator/health` adresindedir. Veritabanı ve uygulama portları dışarıya açılmaz; tüm trafik Nginx üzerinden HTTPS ile gelir (80'den 301 yönlendirme).
+
+Güncelleme: `git pull` sonrası 2. adımdaki komutu yeniden çalıştırın. Günlükler: `docker compose --env-file .env -f deploy/docker-compose.yml logs -f app`.
+
+Yerel deneme için `.env` içinde `HTTP_PORT` ve `HTTPS_PORT` farklı portlara ayarlanabilir (ör. 8088, 8443). Bu durumda tarayıcı kendinden imzalı sertifika uyarısı verir.
+

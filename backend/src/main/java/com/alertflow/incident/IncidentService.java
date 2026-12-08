@@ -121,6 +121,42 @@ public class IncidentService {
 		});
 	}
 
+	/** Durum sayfasına giden kamuya açık mesaj; iç not ve kullanıcı adı içermez (FR-4.9.6). */
+	public record PublicUpdate(Instant at, IncidentStatus stage, String message) {
+	}
+
+	/** Durum sayfası için olay özeti: başlık yok, yalnızca servis, aşama, zamanlar ve kamuya açık mesajlar. */
+	public record PublicIncident(long serviceId, IncidentStatus status, Instant openedAt, Instant resolvedAt,
+			List<PublicUpdate> updates) {
+	}
+
+	/** FR-4.9.4: servislerin impact'i olan açık olayları. */
+	@Transactional(readOnly = true)
+	public List<PublicIncident> publicOngoing(java.util.Collection<Long> serviceIds) {
+		return serviceIds.isEmpty() ? List.of() : toPublic(this.incidents.findOpenWithImpact(serviceIds));
+	}
+
+	/** FR-4.9.5: {@code since} sonrasında kapatılanlar. */
+	@Transactional(readOnly = true)
+	public List<PublicIncident> publicResolvedSince(java.util.Collection<Long> serviceIds, Instant since) {
+		return serviceIds.isEmpty() ? List.of() : toPublic(this.incidents.findResolvedSince(serviceIds, since));
+	}
+
+	private List<PublicIncident> toPublic(List<Incident> list) {
+		if (list.isEmpty()) {
+			return List.of();
+		}
+		java.util.Map<Long, List<PublicUpdate>> updates = new java.util.HashMap<>();
+		this.timeline.findByIncidentIdInAndPublicMessageIsNotNullOrderByOccurredAtDescIdDesc(
+				list.stream().map(Incident::getId).toList())
+			.forEach(e -> updates.computeIfAbsent(e.getIncidentId(), k -> new java.util.ArrayList<>())
+				.add(new PublicUpdate(e.getOccurredAt(), e.getStage(), e.getPublicMessage())));
+		return list.stream()
+			.map(i -> new PublicIncident(i.getServiceId(), i.getStatus(), i.getOpenedAt(), i.getResolvedAt(),
+					updates.getOrDefault(i.getId(), List.of())))
+			.toList();
+	}
+
 	@Transactional
 	public void addTimeline(long incidentId, TimelineType type, String description) {
 		add(incidentId, type, description);

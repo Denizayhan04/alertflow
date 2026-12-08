@@ -1,0 +1,10 @@
+# Docker build bağlamı depo kökü; gizli dosyalar ve derleme çıktıları imaja girmez (SEC-7).
+.git
+.env
+.env.*
+**/node_modules
+frontend/dist
+frontend/coverage
+backend/target
+docs
+.claude

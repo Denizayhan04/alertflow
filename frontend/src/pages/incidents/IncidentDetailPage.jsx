@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '../../api/client'
 import { ImpactBadge, SeverityBadge, StatusBadge, UnansweredBadge } from '../../components/badges'
@@ -140,7 +140,9 @@ export function IncidentDetailPage() {
             <>
               <h2>{t('incident.resolutionNote')}</h2>
               <p>{i.resolutionNote}</p>
-              <p className="muted">{t('incident.reportLater')}</p>
+              <p>
+                <Link to={`/olaylar/${i.number}/rapor`}>{t('incident.report')}</Link>
+              </p>
             </>
           )}
         </aside>

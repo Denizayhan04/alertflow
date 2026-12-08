@@ -18,6 +18,7 @@ import { TeamsPage } from './pages/admin/TeamsPage'
 import { UsersPage } from './pages/admin/UsersPage'
 import { IncidentsPage } from './pages/incidents/IncidentsPage'
 import { IncidentDetailPage } from './pages/incidents/IncidentDetailPage'
+import { ReportPage } from './pages/incidents/ReportPage'
 import { AccountPage } from './pages/AccountPage'
 
 const { SYSTEM_ADMIN: SA, SUPERVISOR: SUP } = ROLES
@@ -53,6 +54,7 @@ export default function PanelApp() {
           <Route index element={<Navigate to="/olaylar" replace />} />
           <Route path="olaylar" element={<IncidentsPage />} />
           <Route path="olaylar/:number" element={<IncidentDetailPage />} />
+          <Route path="olaylar/:number/rapor" element={<ReportPage />} />
           <Route path="nobet" element={<OnCallPage />} />
           <Route
             path="gecmis"

@@ -43,6 +43,12 @@ public class UserAccountService {
 		return this.repository.findByIdIn(ids).stream().collect(Collectors.toMap(User::getId, Function.identity()));
 	}
 
+	/** Rapor önlem sorumlusu seçimi (PRD 7.7): tüm aktif kullanıcılar, ada göre. */
+	@Transactional(readOnly = true)
+	public List<User> findActive() {
+		return this.repository.findAllByOrderByFirstNameAscLastNameAsc().stream().filter(User::isActive).toList();
+	}
+
 	@Transactional(readOnly = true)
 	public List<User> findActiveByRole(Role role) {
 		return this.repository.findActiveByRole(role);

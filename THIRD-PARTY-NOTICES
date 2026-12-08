@@ -13,6 +13,8 @@ Backend
 - Jackson (Apache License 2.0)
 - Flyway Community (Apache License 2.0)
 - Quartz Scheduler (Apache License 2.0)
+- Apache PDFBox (Apache License 2.0)
+- Noto Sans yazı tipi, regular ve bold (SIL Open Font License 1.1; metin: backend/src/main/resources/fonts/OFL.txt)
 - PostgreSQL JDBC Driver (BSD-2-Clause)
 - springdoc-openapi (Apache License 2.0)
 - Caffeine (Apache License 2.0)

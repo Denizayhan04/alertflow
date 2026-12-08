@@ -164,6 +164,18 @@ public class IncidentActionService {
 				last, items, permissions);
 	}
 
+	/** Olay raporu için (PRD 7.7): detay ve yazma yetkisi (kapanmış olayda üstlenen kişi veya SUPERVISOR, BR-1). */
+	public record ReportContext(long incidentId, Detail detail, boolean canWrite) {
+	}
+
+	@Transactional(readOnly = true)
+	public ReportContext reportContext(long number, long viewerId) {
+		Incident i = this.incidents.findByNumber(number).orElseThrow(ApiException::notFound);
+		User viewer = this.users.findById(viewerId).orElseThrow();
+		return new ReportContext(i.getId(), detail(number, viewerId),
+				i.getStatus() == IncidentStatus.RESOLVED && canManage(i, viewer));
+	}
+
 	// ---- Olayı Üstlen ----
 
 	public record AckInfo(long number, String displayNumber, String serviceName, String title, Severity severity,

@@ -27,17 +27,29 @@ class TelegramBotApi implements TelegramSender {
 
 	private final String token;
 
+	/** Gönderim ve mesaj düzenleme. */
 	private final RestClient client;
+
+	/**
+	 * Yalnızca long polling. Ayrı HTTP istemcisi (ayrı bağlantı): aynı istemcide gönderim, açık duran 30 sn'lik
+	 * {@code getUpdates} isteğinin bitmesini bekliyordu.
+	 */
+	private final RestClient pollClient;
 
 	private final String ackButtonLabel;
 
 	TelegramBotApi(String token, String ackButtonLabel) {
 		this.token = token;
 		this.ackButtonLabel = ackButtonLabel;
+		this.client = restClient(token, Duration.ofSeconds(15));
+		this.pollClient = restClient(token, Duration.ofSeconds(POLL_TIMEOUT_SECONDS + 15));
+	}
+
+	private static RestClient restClient(String token, Duration readTimeout) {
 		HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
 		JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory(http);
-		factory.setReadTimeout(Duration.ofSeconds(POLL_TIMEOUT_SECONDS + 15));
-		this.client = RestClient.builder()
+		factory.setReadTimeout(readTimeout);
+		return RestClient.builder()
 			.baseUrl("https://api.telegram.org/bot" + token + "/")
 			.requestFactory(factory)
 			.build();
@@ -84,12 +96,12 @@ class TelegramBotApi implements TelegramSender {
 
 	/** Long polling başlamadan önce (PRD 16): webhook tanımlıysa getUpdates 409 döner. */
 	void deleteWebhook() {
-		call("deleteWebhook", Map.of("drop_pending_updates", false));
+		call(this.pollClient, "deleteWebhook", Map.of("drop_pending_updates", false));
 	}
 
 	/** Yalnızca mesaj ve düğme tıklamaları (PRD 16). */
 	JsonNode getUpdates(long offset) {
-		return call("getUpdates", Map.of("offset", offset, "timeout", POLL_TIMEOUT_SECONDS, "allowed_updates",
+		return call(this.pollClient, "getUpdates", Map.of("offset", offset, "timeout", POLL_TIMEOUT_SECONDS, "allowed_updates",
 				List.of("message", "callback_query")));
 	}
 
@@ -104,8 +116,12 @@ class TelegramBotApi implements TelegramSender {
 	}
 
 	private JsonNode call(String method, Map<String, Object> body) {
+		return call(this.client, method, body);
+	}
+
+	private JsonNode call(RestClient restClient, String method, Map<String, Object> body) {
 		try {
-			JsonNode response = this.client.post()
+			JsonNode response = restClient.post()
 				.uri(method)
 				.contentType(MediaType.APPLICATION_JSON)
 				.body(body)

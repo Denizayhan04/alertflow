@@ -4,6 +4,7 @@ import { api } from '../../api/client'
 import { ConfirmDialog, ErrorBox } from '../../components/ui'
 import { useToast } from '../../components/toastContext'
 import { t } from '../../i18n'
+import { HelpLabel } from '../../components/HelpLabel'
 
 /** Yükseltme kuralı (UC-12, PRD 7.12). Kademe 1 her zaman ekibin o anki nöbetçisidir. */
 export function PolicyEditor({ serviceId }) {
@@ -85,9 +86,10 @@ function PolicyForm({ serviceId, policy }) {
           )}
           <div className="form-grid">
             <div className="field">
-              <label htmlFor={`wait-${index}`}>{t('policy.wait')}</label>
+              <HelpLabel htmlFor={`wait-${index}`} label={t('policy.wait')} help={t('help.policyWait')} />
               <input
                 id={`wait-${index}`}
+                aria-describedby={`wait-${index}-help`}
                 type="number"
                 min={1}
                 max={60}
@@ -111,8 +113,8 @@ function PolicyForm({ serviceId, policy }) {
       ))}
       <div className="form-grid">
         <div className="field">
-          <label htmlFor="repeat">{t('policy.repeat')}</label>
-          <input id="repeat" type="number" min={0} max={5} value={repeat} onChange={(e) => setRepeat(e.target.value)} />
+          <HelpLabel htmlFor="repeat" label={t('policy.repeat')} help={t('help.policyRepeat')} />
+          <input id="repeat" aria-describedby="repeat-help" type="number" min={0} max={5} value={repeat} onChange={(e) => setRepeat(e.target.value)} />
         </div>
         <div className="actions">
           {levels.length < 5 && (

@@ -7,6 +7,7 @@ import { useToast } from '../../components/toastContext'
 import { t } from '../../i18n'
 import { gapText } from './gaps'
 import { ScheduleTable } from './ScheduleTable'
+import { HelpLabel } from '../../components/HelpLabel'
 
 /** Sonraki Pazartesi (yerel tarih, yyyy-MM-dd). */
 function nextMonday() {
@@ -118,8 +119,8 @@ export function RotationEditor({ teamId, rotation, eligible, onDone }) {
       </div>
       <div className="form-grid">
         <div className="field">
-          <label htmlFor="handover-day">{t('oncall.handoverDay')}</label>
-          <select id="handover-day" value={handoverDay} onChange={(e) => setHandoverDay(e.target.value)}>
+          <HelpLabel htmlFor="handover-day" label={t('oncall.handoverDay')} help={t('help.handover')} />
+          <select id="handover-day" aria-describedby="handover-day-help" value={handoverDay} onChange={(e) => setHandoverDay(e.target.value)}>
             {[1, 2, 3, 4, 5, 6, 7].map((d) => (
               <option key={d} value={d}>
                 {t(`day.${d}`)}

@@ -32,6 +32,7 @@ Frontend
 - TanStack Query (MIT)
 - lucide-react (ISC)
 - Vite, Vitest, Testing Library, ESLint, jsdom (MIT, yalnızca geliştirme)
+- axe-core (Mozilla Public License 2.0, yalnızca test; değiştirilmeden kullanılır, dağıtılan pakete girmez)
 
 Kurulum imajları (deploy/docker-compose.yml)
 --------------------------------------------

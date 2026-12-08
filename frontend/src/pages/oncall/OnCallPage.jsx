@@ -9,6 +9,7 @@ import { formatDateTime } from '../../utils/format'
 import { t } from '../../i18n'
 import { RotationEditor } from './RotationEditor'
 import { ScheduleTable } from './ScheduleTable'
+import { HelpLabel } from '../../components/HelpLabel'
 
 /** Nöbet Takvimi (UC-9, PRD 7.11): şu anki nöbetçi, 4 haftalık takvim; yönetici için takas ve rotasyon. */
 export function OnCallPage() {
@@ -197,8 +198,8 @@ function SwapForm({ teamId, eligible }) {
       noValidate
     >
       <div className="field">
-        <label htmlFor="swap-start">{t('oncall.from')}</label>
-        <input id="swap-start" type="datetime-local" value={form.startsAt} onChange={set('startsAt')} />
+        <HelpLabel htmlFor="swap-start" label={t('oncall.from')} help={t('help.swap')} />
+        <input id="swap-start" aria-describedby="swap-start-help" type="datetime-local" value={form.startsAt} onChange={set('startsAt')} />
         <FieldError error={add.error} name="startsAt" />
       </div>
       <div className="field">

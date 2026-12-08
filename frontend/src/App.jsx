@@ -5,6 +5,7 @@ import { t } from './i18n'
 // Herkese açık sayfalar ve panel ayrı lazy paketler; /durum panel kodunu indirmez (PERF-3, PRD 10.6).
 const StatusPage = lazy(() => import('./pages/public/StatusPage'))
 const AckPage = lazy(() => import('./pages/public/AckPage'))
+const ActivationPage = lazy(() => import('./pages/public/ActivationPage'))
 const PanelApp = lazy(() => import('./PanelApp'))
 
 export function App() {
@@ -13,6 +14,7 @@ export function App() {
       <Routes>
         <Route path="/durum/*" element={<StatusPage />} />
         <Route path="/ustlen" element={<AckPage />} />
+        <Route path="/etkinlestir" element={<ActivationPage />} />
         <Route path="/*" element={<PanelApp />} />
       </Routes>
     </Suspense>

@@ -9,6 +9,13 @@ import { PanelLayout } from './components/PanelLayout'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
+import { ToastProvider } from './components/Toast'
+import { OnCallPage } from './pages/oncall/OnCallPage'
+import { ServiceDetailPage } from './pages/admin/ServiceDetailPage'
+import { ServicesPage } from './pages/admin/ServicesPage'
+import { TeamDetailPage } from './pages/admin/TeamDetailPage'
+import { TeamsPage } from './pages/admin/TeamsPage'
+import { UsersPage } from './pages/admin/UsersPage'
 
 const { SYSTEM_ADMIN: SA, SUPERVISOR: SUP } = ROLES
 
@@ -29,6 +36,7 @@ function UnauthorizedRedirect() {
 export default function PanelApp() {
   return (
     <AuthProvider>
+      <ToastProvider>
       <UnauthorizedRedirect />
       <Routes>
         <Route path="/giris" element={<LoginPage />} />
@@ -42,7 +50,7 @@ export default function PanelApp() {
           <Route index element={<Navigate to="/olaylar" replace />} />
           <Route path="olaylar" element={<PlaceholderPage titleKey="menu.incidents" />} />
           <Route path="olaylar/:number" element={<PlaceholderPage titleKey="menu.incidents" />} />
-          <Route path="nobet" element={<PlaceholderPage titleKey="menu.oncall" />} />
+          <Route path="nobet" element={<OnCallPage />} />
           <Route
             path="gecmis"
             element={
@@ -52,19 +60,17 @@ export default function PanelApp() {
             }
           />
           {[
-            ['servisler', 'menu.services'],
-            ['servisler/:id', 'menu.services'],
-            ['ekipler', 'menu.teams'],
-            ['ekipler/:id', 'menu.teams'],
-            ['kullanicilar', 'menu.users'],
-          ].map(([path, key]) => (
+            ['servisler', <ServicesPage />],
+            ['servisler/:id', <ServiceDetailPage />],
+            ['ekipler', <TeamsPage />],
+            ['ekipler/:id', <TeamDetailPage />],
+            ['kullanicilar', <UsersPage />],
+          ].map(([path, page]) => (
             <Route
               key={path}
               path={path}
               element={
-                <RequireRole roles={[SA]}>
-                  <PlaceholderPage titleKey={key} />
-                </RequireRole>
+                <RequireRole roles={[SA]}>{page}</RequireRole>
               }
             />
           ))}
@@ -72,6 +78,7 @@ export default function PanelApp() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
+      </ToastProvider>
     </AuthProvider>
   )
 }

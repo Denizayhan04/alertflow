@@ -90,6 +90,27 @@ public class OnCallService implements UserCleanup, TeamMembershipCleanup {
 		return Optional.ofNullable(OnCallCalculator.onCall(versions, swapSpecs, t, activeAmong(versions, swapSpecs)).userId());
 	}
 
+	/**
+	 * Nöbet yükü (FR-4.8.5, PRD 6.4): [from, to) aralığında kişi başına toplam nöbet süresi, tüm ekiplerin rotasyon
+	 * sürümleri ve takaslarıyla. Geçmişte nöbet tutmuş, bugün pasif kişiler de sayılır.
+	 */
+	@Transactional(readOnly = true)
+	public Map<Long, Duration> onCallDurations(Instant from, Instant to) {
+		Set<Long> teamIds = new java.util.TreeSet<>();
+		this.rotations.findAll().forEach(r -> teamIds.add(r.getTeamId()));
+		this.swaps.findAll().forEach(s -> teamIds.add(s.getTeamId()));
+		Map<Long, Duration> result = new java.util.HashMap<>();
+		for (long teamId : teamIds) {
+			for (OnCallCalculator.Segment seg : OnCallCalculator.segments(specs(teamId), swapSpecs(teamId), from, to,
+					id -> true)) {
+				if (seg.userId() != null) {
+					result.merge(seg.userId(), Duration.between(seg.start(), seg.end()), Duration::plus);
+				}
+			}
+		}
+		return result;
+	}
+
 	/** FR-4.11.5: şu anki nöbetçi ve önümüzdeki haftaların takvimi. */
 	@Transactional(readOnly = true)
 	Schedule schedule(long teamId, int weeks) {

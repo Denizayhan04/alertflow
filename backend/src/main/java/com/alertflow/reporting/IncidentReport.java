@@ -98,6 +98,10 @@ class IncidentReport {
 		return this.status == Status.PUBLISHED;
 	}
 
+	long getIncidentId() {
+		return this.incidentId;
+	}
+
 	Status getStatus() {
 		return this.status;
 	}

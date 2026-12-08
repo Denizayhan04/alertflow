@@ -1,6 +1,7 @@
 package com.alertflow.notification;
 
 import java.time.Clock;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
@@ -102,6 +103,27 @@ public class NotificationService {
 		this.newTx.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
 		this.smtpRetrySeconds = properties.notification().smtpRetrySeconds();
 		this.telegramRetrySeconds = properties.notification().telegramRetrySeconds();
+	}
+
+	public record EscalationDelivery(long userId, Instant sentAt) {
+	}
+
+	/** Nöbet yükü için yükseltme bildirimleri (FR-4.8.5, PRD 6.4 son madde). */
+	@Transactional(readOnly = true)
+	public List<EscalationDelivery> escalationDeliveries(Instant from, Instant to) {
+		return this.repository.escalationDeliveries(from, to)
+			.stream()
+			.map(r -> new EscalationDelivery(((Number) r[0]).longValue(), toInstant(r[1])))
+			.toList();
+	}
+
+	private static Instant toInstant(Object value) {
+		return switch (value) {
+			case Instant i -> i;
+			case java.time.OffsetDateTime o -> o.toInstant();
+			case java.sql.Timestamp t -> t.toInstant();
+			default -> throw new IllegalStateException("Beklenmeyen zaman türü: " + value.getClass());
+		};
 	}
 
 	/**

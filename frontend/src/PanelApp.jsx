@@ -8,7 +8,6 @@ import { ROLES } from './auth/roles'
 import { PanelLayout } from './components/PanelLayout'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
-import { PlaceholderPage } from './pages/PlaceholderPage'
 import { ToastProvider } from './components/Toast'
 import { OnCallPage } from './pages/oncall/OnCallPage'
 import { ServiceDetailPage } from './pages/admin/ServiceDetailPage'
@@ -20,6 +19,7 @@ import { IncidentsPage } from './pages/incidents/IncidentsPage'
 import { IncidentDetailPage } from './pages/incidents/IncidentDetailPage'
 import { ReportPage } from './pages/incidents/ReportPage'
 import { AccountPage } from './pages/AccountPage'
+import { HistoryPage } from './pages/history/HistoryPage'
 
 const { SYSTEM_ADMIN: SA, SUPERVISOR: SUP } = ROLES
 
@@ -60,7 +60,7 @@ export default function PanelApp() {
             path="gecmis"
             element={
               <RequireRole roles={[SA, SUP]}>
-                <PlaceholderPage titleKey="menu.history" />
+                <HistoryPage />
               </RequireRole>
             }
           />

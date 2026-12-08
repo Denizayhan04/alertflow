@@ -23,4 +23,9 @@ interface NotificationRepository extends JpaRepository<Notification, Long> {
 	@Query("select n from Notification n where n.incidentId = :incidentId and n.purpose = 'ESCALATION' order by n.id")
 	List<Notification> findEscalations(long incidentId);
 
+	/** Nöbet yükü (FR-4.8.5): aynı olay, kademe ve deneme kanal sayısından bağımsız bir kez; ilk gönderim zamanı. */
+	@Query(value = "select user_id, min(sent_at) from notification where purpose = 'ESCALATION' and status = 'SENT' "
+			+ "and sent_at >= :from and sent_at < :to group by incident_id, user_id, level, attempt", nativeQuery = true)
+	java.util.List<Object[]> escalationDeliveries(java.time.Instant from, java.time.Instant to);
+
 }

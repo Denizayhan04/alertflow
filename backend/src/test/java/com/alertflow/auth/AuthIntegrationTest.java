@@ -186,8 +186,7 @@ class AuthIntegrationTest {
 		long id = this.data.user("emre.kaya@example.com", Role.SUPERVISOR);
 		Browser b = browser();
 		b.login("emre.kaya@example.com", TestData.PASSWORD);
-		// Uç nokta Faz 2'de yazılacak; şimdilik yetki geçince 404 döner.
-		assertThat(b.get("/api/v1/history/incidents").getResponse().getStatus()).isEqualTo(404);
+		assertThat(b.get("/api/v1/history/incidents").getResponse().getStatus()).isEqualTo(200);
 
 		this.data.removeRole(id, Role.SUPERVISOR);
 		assertThat(b.get("/api/v1/history/incidents").getResponse().getStatus()).isEqualTo(403);

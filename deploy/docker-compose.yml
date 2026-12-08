@@ -1,6 +1,6 @@
 # AlertFlow prod kurulumu (PRD 12.3). Depo kökünden:
 #   docker compose --env-file .env -f deploy/docker-compose.yml up -d --build
-# Yedekleme kapsayıcısı (backup) Faz 2'de eklenecek.
+# Günlük yedek: backup servisi (SEC-11), ayrıntı README "Yedekleme".
 name: alertflow
 
 services:
@@ -64,6 +64,27 @@ services:
     restart: unless-stopped
     mem_limit: 1g
 
+  # Her gün 03:00'te pg_dump; son 7 günlük ve 4 haftalık yedek `backups` biriminde (SEC-11).
+  backup:
+    image: postgres:18
+    entrypoint: ["sh", "/usr/local/bin/backup.sh"]
+    environment:
+      TZ: Europe/Istanbul
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME:?DB_NAME gerekli}
+      DB_USER: ${DB_USER:?DB_USER gerekli}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD gerekli}
+    volumes:
+      - ./backup/backup.sh:/usr/local/bin/backup.sh:ro
+      - backups:/backups
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [internal]
+    restart: unless-stopped
+    mem_limit: 256m
+
   # İlk sertifikayı deploy/init-cert.sh alır; bu servis 12 saatte bir yenilemeyi dener.
   certbot:
     image: certbot/certbot:latest
@@ -82,5 +103,6 @@ networks:
 
 volumes:
   db-data:
+  backups:
   certbot-conf:
   certbot-www:

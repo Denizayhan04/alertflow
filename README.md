@@ -4,8 +4,6 @@
 
 Ürün gereksinimleri: [docs/PRD.md](docs/PRD.md). Geliştirme kuralları: [CLAUDE.md](CLAUDE.md).
 
-> Yedekleme ve yedekten dönüş Faz 2'de eklenecek.
-
 ## Geliştirme ortamı
 
 Gerekenler: JDK 21+, Node.js 22.13+, Docker (Compose v2).
@@ -111,3 +109,35 @@ Güncelleme: `git pull` sonrası 2. adımdaki komutu yeniden çalıştırın. G�
 
 Yerel deneme için `.env` içinde `HTTP_PORT` ve `HTTPS_PORT` farklı portlara ayarlanabilir (ör. 8088, 8443). Bu durumda tarayıcı kendinden imzalı sertifika uyarısı verir.
 
+## Yedekleme
+
+Prod compose'taki `backup` servisi her gün 03:00'te (İstanbul saati) `pg_dump -Fc` ile yedek alır ve `backups` birimine yazar:
+
+- `/backups/daily/alertflow-YYYY-MM-DD.dump`: son 7 gün
+- `/backups/weekly/alertflow-YYYY-MM-DD.dump`: pazar yedekleri, son 4 hafta
+
+Kısaltma: `C="docker compose --env-file .env -f deploy/docker-compose.yml"`.
+
+Elle yedek almak ve yedekleri listelemek:
+
+```bash
+$C exec backup sh /usr/local/bin/backup.sh now
+$C exec backup ls -lh /backups/daily /backups/weekly
+```
+
+Yedeği sunucudan dışarı almak (ör. kendi bilgisayarınıza `scp` ile çekmek için önce sunucuya kopyalayın):
+
+```bash
+$C cp backup:/backups/daily/alertflow-2026-12-20.dump ./alertflow-2026-12-20.dump
+```
+
+Yedekten dönüş (mevcut veri yedektekiyle değiştirilir; önce uygulamayı durdurun):
+
+```bash
+$C stop app
+$C cp ./alertflow-2026-12-20.dump backup:/tmp/restore.dump
+$C exec backup sh -c 'PGPASSWORD="$DB_PASSWORD" pg_restore -h db -U "$DB_USER" -d "$DB_NAME" --clean --if-exists --no-owner /tmp/restore.dump'
+$C start app
+```
+
+**Risk:** Veritabanı ve yedekler şimdilik aynı sunucuda duruyor; sunucu ya da disk kaybında yedekler de gider. Şifreli, sunucu dışı kopya Faz 3'te eklenecek. O zamana kadar önemli yedekleri düzenli olarak sunucu dışına kopyalayın.

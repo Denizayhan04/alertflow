@@ -5,9 +5,10 @@ import { useAuth } from '../auth/useAuth'
 import { ConfirmDialog, ErrorBox } from '../components/ui'
 import { useToast } from '../components/toastContext'
 import { t } from '../i18n'
+import { PasswordChangeForm } from './PasswordChangeForm'
 import { formatTime } from '../utils/format'
 
-/** Hesabım (PRD 7.1, 7.16): Telegram bağlama (FR-4.1.7-10). Parola değiştirme Faz 2'de. */
+/** Hesabım (PRD 7.1, 7.16): Telegram bağlama (FR-4.1.7-10) ve parola değiştirme. */
 export function AccountPage() {
   const { user } = useAuth()
   const client = useQueryClient()
@@ -98,7 +99,7 @@ export function AccountPage() {
           </>
         )}
       </div>
-      <p className="muted">{t('account.passwordLater')}</p>
+      <PasswordChangeForm />
 
       {confirming && (
         <ConfirmDialog

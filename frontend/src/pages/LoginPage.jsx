@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../auth/useAuth'
 import { t } from '../i18n'
 
@@ -81,6 +81,7 @@ export function LoginPage() {
         <button type="submit" className="button button-primary" disabled={submitting}>
           {submitting ? t('login.submitting') : t('login.submit')}
         </button>
+        <Link to="/parolami-unuttum">{t('login.forgot')}</Link>
       </form>
     </main>
   )

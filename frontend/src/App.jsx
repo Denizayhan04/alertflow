@@ -6,6 +6,12 @@ import { t } from './i18n'
 const StatusPage = lazy(() => import('./pages/public/StatusPage'))
 const AckPage = lazy(() => import('./pages/public/AckPage'))
 const ActivationPage = lazy(() => import('./pages/public/ActivationPage'))
+const ForgotPasswordPage = lazy(() =>
+  import('./pages/public/PasswordResetPages').then((m) => ({ default: m.ForgotPasswordPage })),
+)
+const ResetPasswordPage = lazy(() =>
+  import('./pages/public/PasswordResetPages').then((m) => ({ default: m.ResetPasswordPage })),
+)
 const PanelApp = lazy(() => import('./PanelApp'))
 
 export function App() {
@@ -15,6 +21,8 @@ export function App() {
         <Route path="/durum/*" element={<StatusPage />} />
         <Route path="/ustlen" element={<AckPage />} />
         <Route path="/etkinlestir" element={<ActivationPage />} />
+        <Route path="/parolami-unuttum" element={<ForgotPasswordPage />} />
+        <Route path="/parola-sifirla" element={<ResetPasswordPage />} />
         <Route path="/*" element={<PanelApp />} />
       </Routes>
     </Suspense>

@@ -267,7 +267,6 @@
   "account.codeExpires": "Kod {time} saatine kadar geçerli. Yeni kod eskisini geçersiz kılar.",
   "account.waiting": "Bağlantı bekleniyor…",
   "account.newCode": "Yeni kod al",
-  "account.passwordLater": "Parola değiştirme sonraki fazda eklenecek.",
   "account.profile": "{name} · {email}",
   "statusPage.services": "Servisler",
   "statusPage.ongoing": "Süren olaylar",
@@ -280,5 +279,18 @@
   "statusPage.stale": "Durum bilgisi şu an güncellenemiyor.",
   "statusPage.subscribe": "Abone Ol",
   "statusPage.subscribeLater": "Durum bildirimlerine abonelik sonraki fazda eklenecek.",
-  "statusPage.back": "Durum sayfasına dön"
+  "statusPage.back": "Durum sayfasına dön",
+  "passwordReset.title": "Parolamı unuttum",
+  "passwordReset.intro": "Hesabınızın e-posta adresini yazın. Kayıtlı bir hesapsa parola sıfırlama bağlantısı göndereceğiz.",
+  "passwordReset.send": "Bağlantı gönder",
+  "passwordReset.sent": "Adres kayıtlıysa parola sıfırlama bağlantısı gönderildi. Bağlantı 30 dakika geçerlidir.",
+  "passwordReset.backToLogin": "Girişe dön",
+  "passwordReset.newTitle": "Yeni parola belirle",
+  "passwordReset.save": "Parolayı kaydet",
+  "passwordReset.done": "Parolanız değiştirildi. Yeni parolanızla giriş yapabilirsiniz.",
+  "account.passwordTitle": "Parola değiştir",
+  "account.currentPassword": "Mevcut parola",
+  "account.newPassword": "Yeni parola",
+  "account.changePassword": "Parolayı değiştir",
+  "account.passwordChanged": "Parolanız değiştirildi."
 }

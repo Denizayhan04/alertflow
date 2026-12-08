@@ -98,6 +98,12 @@ public class UserAccountService {
 		this.repository.findById(userId).orElseThrow().activate(passwordHash, this.clock.instant());
 	}
 
+	/** Parola sıfırlama ve değiştirme (FR-4.1.4, PRD 7.16). Parola özeti çağıran tarafından hesaplanır. */
+	@Transactional
+	public void changePassword(long userId, String passwordHash) {
+		this.repository.findById(userId).orElseThrow().setPasswordHash(passwordHash);
+	}
+
 	/**
 	 * İlk kurulumda ACTIVE bir Sistem Yöneticisi oluşturur (PRD 7.1). Parola özeti çağıran tarafından hesaplanır.
 	 */

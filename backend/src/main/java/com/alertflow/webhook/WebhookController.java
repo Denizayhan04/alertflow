@@ -92,7 +92,7 @@ class WebhookController {
 			throw new ApiException(ErrorCode.GECERSIZ_ANAHTAR, "webhook.invalidKey");
 		}
 		Bucket bucket = this.buckets.get(service.getKeyHash(), k -> Bucket.builder()
-			.addLimit(Bandwidth.builder().capacity(PER_MINUTE).refillGreedy(PER_MINUTE, Duration.ofMinutes(1)).build())
+			.addLimit(Bandwidth.builder().capacity(PER_MINUTE).refillIntervally(PER_MINUTE, Duration.ofMinutes(1)).build())
 			.build());
 		if (!bucket.tryConsume(1)) {
 			throw new ApiException(ErrorCode.ISTEK_SINIRI, "error.rateLimit");

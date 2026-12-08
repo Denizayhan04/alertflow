@@ -139,6 +139,9 @@ class WebhookIntegrationTest {
 	@Test
 	@DisplayName("S12 FR-4.2.10 üstlenilmemiş olayda resolved alarm: zaman çizelgesi, yükseltme durur, olay açık kalır")
 	void s12ResolvedAlarmStopsEscalation() throws Exception {
+		// Yavaş CI makinesinde de resolved alarmı Kademe 2'den önce gelsin: Kademe 1 beklemesi 4 sn.
+		this.policies.update(this.service, 0, List.of(new PolicyService.LevelCommand(4, Set.of()),
+				new PolicyService.LevelCommand(1, Set.of(this.supervisor))), false, this.admin);
 		fire("critical", "firing", "fp-1");
 		await().atMost(Duration.ofSeconds(10)).until(() -> this.mail.to("emre@example.com").size() == 1);
 		assertThat(fire("critical", "resolved", "fp-1").getResponse().getStatus()).isEqualTo(202);
@@ -147,8 +150,8 @@ class WebhookIntegrationTest {
 			.isEqualTo(1);
 		assertThat(timeline()).contains("Kaynak alarm çözüldü");
 		assertThat(this.scheduler.getJobKeys(GroupMatcher.jobGroupEquals("incident-1"))).isEmpty();
-		// Kademe 1 beklemesi (1 sn) geçse de Kademe 2 bildirilmez.
-		Thread.sleep(2500);
+		// Kademe 1 beklemesi (4 sn) geçse de Kademe 2 bildirilmez.
+		Thread.sleep(5000);
 		assertThat(this.mail.to("sup@example.com")).isEmpty();
 	}
 

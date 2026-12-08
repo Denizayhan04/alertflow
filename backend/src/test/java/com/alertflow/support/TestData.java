@@ -5,6 +5,7 @@ import java.util.Locale;
 
 import org.quartz.Scheduler;
 import org.quartz.SchedulerException;
+import org.springframework.dao.PessimisticLockingFailureException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -72,8 +73,33 @@ public class TestData {
 					and tablename <> 'flyway_schema_history' and tablename not like 'qrtz%'
 					""", String.class));
 		}
-		this.jdbc.execute("truncate " + this.tables + " restart identity cascade");
+		truncate();
 		this.jdbc.execute("alter sequence incident_number_seq restart");
+	}
+
+	/**
+	 * Önceki testten kalan ve o an çalışan bir iş (yükseltme, bildirim) aynı tablolara dokunursa TRUNCATE deadlock'a
+	 * düşebilir; PostgreSQL bir tarafı iptal eder. Bu durumda kısa bir bekleyişten sonra yeniden denenir.
+	 */
+	private void truncate() {
+		for (int attempt = 1;; attempt++) {
+			try {
+				this.jdbc.execute("truncate " + this.tables + " restart identity cascade");
+				return;
+			}
+			catch (PessimisticLockingFailureException ex) {
+				if (attempt == 5) {
+					throw ex;
+				}
+				try {
+					Thread.sleep(200L * attempt);
+				}
+				catch (InterruptedException ie) {
+					Thread.currentThread().interrupt();
+					throw ex;
+				}
+			}
+		}
 	}
 
 	public long team(String name, long... memberIds) {

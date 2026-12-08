@@ -9,4 +9,7 @@ alertflow:
     seconds-per-minute: 1
   notification:
     smtp-retry-seconds: 1
+    telegram-retry-seconds: [1, 1, 1]
+  telegram:
+    bot-token: ""
   signing-secret: test-imza-anahtari

@@ -16,6 +16,7 @@ public record AlertFlowProperties(
 		InitialAdmin initialAdmin,
 		Escalation escalation,
 		Notification notification,
+		Telegram telegram,
 		Security security,
 		Retention retention) {
 
@@ -26,7 +27,16 @@ public record AlertFlowProperties(
 	}
 
 	/** PRD 6.6: SMTP hatasında tek yeniden deneme gecikmesi (D12). */
-	public record Notification(int smtpRetrySeconds) {
+	public record Notification(int smtpRetrySeconds, java.util.List<Integer> telegramRetrySeconds) {
+	}
+
+	/** IF-5: token boşsa Telegram kapalıdır, yalnızca e-posta gider (PRD 6.6). */
+	public record Telegram(String botToken, String botUsername) {
+
+		public boolean enabled() {
+			return this.botToken != null && !this.botToken.isBlank();
+		}
+
 	}
 
 	public record Security(boolean cookieSecure, int loginRateLimitPerMinute, int maxFailedLogins,

@@ -138,6 +138,10 @@ public class User {
 		return this.roles.contains(role);
 	}
 
+	void setTelegramChatId(Long telegramChatId) {
+		this.telegramChatId = telegramChatId;
+	}
+
 	void setPasswordHash(String passwordHash) {
 		this.passwordHash = passwordHash;
 	}

@@ -15,16 +15,25 @@ public class ApiException extends RuntimeException {
 
 	private final transient Object detail;
 
+	private final transient Object[] messageArgs;
+
 	public ApiException(ErrorCode code, String messageKey) {
 		this(code, messageKey, Map.of(), null);
 	}
 
 	public ApiException(ErrorCode code, String messageKey, Map<String, String> fieldErrors, Object detail) {
+		this(code, messageKey, fieldErrors, detail, new Object[0]);
+	}
+
+	/** Mesaj argümanlı hata; ör. "OLY-142, Ayşe Y. tarafından üstlenildi (03:15)." */
+	public ApiException(ErrorCode code, String messageKey, Map<String, String> fieldErrors, Object detail,
+			Object... messageArgs) {
 		super(code + ": " + messageKey);
 		this.code = code;
 		this.messageKey = messageKey;
 		this.fieldErrors = fieldErrors;
 		this.detail = detail;
+		this.messageArgs = messageArgs;
 	}
 
 	/** 400: tek alan hatası (UI-4). */
@@ -55,6 +64,10 @@ public class ApiException extends RuntimeException {
 	/** Alan adı → mesaj anahtarı. */
 	public Map<String, String> fieldErrors() {
 		return this.fieldErrors;
+	}
+
+	public Object[] messageArgs() {
+		return this.messageArgs;
 	}
 
 	public Object detail() {

@@ -136,7 +136,7 @@ public class IncidentService {
 	}
 
 	/** BR-9 (PRD 6.3): açık olayların en ağır impact'i, yoksa OPERATIONAL. */
-	private void recomputeServiceStatus(long serviceId) {
+	void recomputeServiceStatus(long serviceId) {
 		ServiceStatus status = this.incidents.openImpacts(serviceId)
 			.stream()
 			.max(Comparator.comparingInt(Enum::ordinal))

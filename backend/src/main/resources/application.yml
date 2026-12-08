@@ -96,6 +96,11 @@ alertflow:
     seconds-per-minute: ${ESCALATION_SECONDS_PER_MINUTE:60}
   notification:
     smtp-retry-seconds: 60
+    # FR-4.3.8: Telegram hatasında 10, 30 ve 60 sn sonra yeniden dene.
+    telegram-retry-seconds: [10, 30, 60]
+  telegram:
+    bot-token: ${TELEGRAM_BOT_TOKEN:}
+    bot-username: ${TELEGRAM_BOT_USERNAME:}
   security:
     cookie-secure: false
     login-rate-limit-per-minute: 10

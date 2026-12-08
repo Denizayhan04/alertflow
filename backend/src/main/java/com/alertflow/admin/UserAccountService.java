@@ -53,6 +53,33 @@ public class UserAccountService {
 		return this.repository.count() > 0;
 	}
 
+	/** FR-4.1.8: sohbet kimliğini hesaba kaydeder; aynı sohbet başka hesaba bağlıysa oradan kaldırılır. */
+	@Transactional
+	public void linkTelegram(long userId, long chatId) {
+		this.repository.findByTelegramChatId(chatId)
+			.stream()
+			.filter(u -> !u.getId().equals(userId))
+			.forEach(u -> u.setTelegramChatId(null));
+		this.repository.findById(userId).orElseThrow().setTelegramChatId(chatId);
+	}
+
+	/** FR-4.1.9: panelden "Bağlantıyı Kaldır". Döner: bağlı mıydı. */
+	@Transactional
+	public boolean unlinkTelegram(long userId) {
+		User user = this.repository.findById(userId).orElseThrow();
+		boolean linked = user.getTelegramChatId() != null;
+		user.setTelegramChatId(null);
+		return linked;
+	}
+
+	/** FR-4.1.9: botta {@code /ayril}. Döner: bağlantısı kaldırılan kullanıcıların kimlikleri. */
+	@Transactional
+	public List<Long> unlinkTelegramChat(long chatId) {
+		List<User> linked = this.repository.findByTelegramChatId(chatId);
+		linked.forEach(u -> u.setTelegramChatId(null));
+		return linked.stream().map(User::getId).toList();
+	}
+
 	/** Başarısız girişi kaydeder (FR-4.1.2). Hesap bu denemeyle kilitlendiyse true döner. */
 	@Transactional
 	public boolean recordFailedLogin(long userId, int maxFailures, Duration lockDuration) {

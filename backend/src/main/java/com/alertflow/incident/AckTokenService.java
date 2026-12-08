@@ -8,10 +8,13 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.Base64;
+import java.util.Optional;
 import java.util.UUID;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
+
+import java.security.MessageDigest;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -47,6 +50,43 @@ public class AckTokenService {
 		Instant expiresAt = this.clock.instant().plus(VALIDITY);
 		this.tokens.save(new AckToken(id, incidentId, userId, expiresAt));
 		return format(id, incidentId, userId, expiresAt);
+	}
+
+	/**
+	 * Biçim, satır, imza (sabit zamanlı) kontrolü (PRD 6.7). İmza satırdaki olay, kişi ve süreyi kapsadığı için satır
+	 * imzadan önce okunur. Süre ve kullanım kontrolü çağıranda; boş dönüş: anahtar geçersiz.
+	 */
+	Optional<AckToken> find(String token) {
+		if (token == null || token.length() != 45 || token.charAt(22) != '.') {
+			return Optional.empty();
+		}
+		byte[] idBytes;
+		byte[] signature;
+		try {
+			idBytes = Base64.getUrlDecoder().decode(token.substring(0, 22));
+			signature = Base64.getUrlDecoder().decode(token.substring(23));
+		}
+		catch (IllegalArgumentException ex) {
+			return Optional.empty();
+		}
+		if (idBytes.length != 16 || signature.length != 16) {
+			return Optional.empty();
+		}
+		ByteBuffer buffer = ByteBuffer.wrap(idBytes);
+		UUID id = new UUID(buffer.getLong(), buffer.getLong());
+		return this.tokens.findById(id).filter(row -> MessageDigest.isEqual(
+				token.getBytes(StandardCharsets.US_ASCII),
+				format(row.getId(), row.getIncidentId(), row.getUserId(), row.getExpiresAt())
+					.getBytes(StandardCharsets.US_ASCII)));
+	}
+
+	/** Süresi dolmuş veya kullanılmış mı (4.4-A4). */
+	boolean isSpent(AckToken row) {
+		return row.getUsedAt() != null || !this.clock.instant().isBefore(row.getExpiresAt());
+	}
+
+	boolean receivedNotification(long incidentId, long userId) {
+		return this.tokens.existsByIncidentIdAndUserId(incidentId, userId);
 	}
 
 	String format(UUID id, long incidentId, long userId, Instant expiresAt) {

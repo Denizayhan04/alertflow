@@ -19,6 +19,8 @@ interface UserRepository extends JpaRepository<User, Long> {
 
 	List<User> findByIdIn(Collection<Long> ids);
 
+	List<User> findByTelegramChatId(Long telegramChatId);
+
 	List<User> findAllByOrderByFirstNameAscLastNameAsc();
 
 }

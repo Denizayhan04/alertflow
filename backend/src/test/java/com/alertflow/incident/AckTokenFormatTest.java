@@ -14,7 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class AckTokenFormatTest {
 
 	private final AckTokenService service = new AckTokenService(null,
-			new AlertFlowProperties(null, null, "test-imza", false, null, null, null, null, null), Clock.systemUTC());
+			new AlertFlowProperties(null, null, "test-imza", false, null, null, null, null, null, null), Clock.systemUTC());
 
 	@Test
 	@DisplayName("PRD 6.7 SEC-6 üstlenme anahtarı 45 karakter, base64url; Telegram callback_data 64 baytı aşmaz; imza veriye bağlı")

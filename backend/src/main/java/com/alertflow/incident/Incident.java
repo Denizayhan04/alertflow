@@ -74,6 +74,21 @@ public class Incident {
 	@Column(name = "source_resolved_at")
 	private Instant sourceResolvedAt;
 
+	@Column(name = "acknowledged_at")
+	private Instant acknowledgedAt;
+
+	@Column(name = "acknowledged_by")
+	private Long acknowledgedBy;
+
+	@Column(name = "resolved_at")
+	private Instant resolvedAt;
+
+	@Column(name = "resolved_by")
+	private Long resolvedBy;
+
+	@Column(name = "resolution_note", length = 2000)
+	private String resolutionNote;
+
 	protected Incident() {
 	}
 
@@ -113,6 +128,27 @@ public class Incident {
 
 	void markUnanswered() {
 		this.unanswered = true;
+	}
+
+	/** FR-4.5.1, FR-4.5.6: aşama ve etki güncellemesi; durum kontrolü çağıranda. */
+	void update(IncidentStatus stage, ServiceStatus impact) {
+		this.status = stage;
+		if (impact != null) {
+			this.impact = impact;
+		}
+	}
+
+	/** FR-4.6.1-4: kapatma; durum kontrolü çağıranda. */
+	void resolve(long userId, String note, Instant at) {
+		this.status = IncidentStatus.RESOLVED;
+		this.resolvedBy = userId;
+		this.resolutionNote = note;
+		this.resolvedAt = at;
+	}
+
+	/** Üstlenilmiş ve henüz kapatılmamış: güncellenebilir ve kapatılabilir (PRD 6.1). */
+	public boolean isInProgress() {
+		return this.status != IncidentStatus.TRIGGERED && this.status != IncidentStatus.RESOLVED;
 	}
 
 	/** Yükseltme işi çalışmalı mı (PRD 6.5). */
@@ -178,6 +214,26 @@ public class Incident {
 
 	public Instant getOpenedAt() {
 		return this.openedAt;
+	}
+
+	public AlertSource getSource() {
+		return this.source;
+	}
+
+	public Instant getAcknowledgedAt() {
+		return this.acknowledgedAt;
+	}
+
+	public Long getAcknowledgedBy() {
+		return this.acknowledgedBy;
+	}
+
+	public Instant getResolvedAt() {
+		return this.resolvedAt;
+	}
+
+	public String getResolutionNote() {
+		return this.resolutionNote;
 	}
 
 }

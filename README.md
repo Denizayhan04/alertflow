@@ -4,6 +4,13 @@
 
 Ürün gereksinimleri: [docs/PRD.md](docs/PRD.md). Geliştirme kuralları: [CLAUDE.md](CLAUDE.md).
 
+Diğer belgeler:
+
+- [docs/entegrasyon.md](docs/entegrasyon.md): Alertmanager ve genel webhook ile alarm gönderme
+- [docs/owasp-kontrol.md](docs/owasp-kontrol.md): OWASP Top 10 kontrol listesi (SEC-8)
+- [docs/olcumler.md](docs/olcumler.md): Lighthouse ve k6 ölçümleri, nasıl tekrarlanacağı
+- [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES): üçüncü taraf bileşenler ve lisansları
+
 ## Geliştirme ortamı
 
 Gerekenler: JDK 21+, Node.js 22.13+, Docker (Compose v2).
@@ -140,4 +147,13 @@ $C exec backup sh -c 'PGPASSWORD="$DB_PASSWORD" pg_restore -h db -U "$DB_USER" -
 $C start app
 ```
 
-**Risk:** Veritabanı ve yedekler şimdilik aynı sunucuda duruyor; sunucu ya da disk kaybında yedekler de gider. Şifreli, sunucu dışı kopya Faz 3'te eklenecek. O zamana kadar önemli yedekleri düzenli olarak sunucu dışına kopyalayın.
+**Risk:** Veritabanı ve yedekler şimdilik aynı sunucuda duruyor; sunucu ya da disk kaybında yedekler de gider. Şifreli, sunucu dışı kopya (SEC-11) henüz yapılmadı; hedef konum kararı bekliyor (TBD-3). O zamana kadar önemli yedekleri düzenli olarak sunucu dışına kopyalayın.
+
+## Saklama süreleri
+
+Her gece 02:00'de (İstanbul saati) çalışan iş saklama süresi dolan verileri temizler (PRD 11.5). Süreler `.env` içindeki `RETENTION_*` değişkenleriyle ayarlanır:
+
+- 30 gün önce kapatılan hesaplar anonimleşir ve geçmişte "Silinmiş kullanıcı" olarak görünür.
+- 90 günden eski giriş kayıtları silinir.
+- 730 günden eski denetim ve olay işlem kayıtları silinir.
+- 1 yıldan eski rotasyon kayıtlarında kişi bağı kaldırılır.

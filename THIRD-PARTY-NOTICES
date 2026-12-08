@@ -29,3 +29,12 @@ Frontend
 - TanStack Query (MIT)
 - lucide-react (ISC)
 - Vite, Vitest, Testing Library, ESLint, jsdom (MIT, yalnızca geliştirme)
+
+Kurulum imajları (deploy/docker-compose.yml)
+--------------------------------------------
+Bunlar kaynak koda bağlanan kütüphaneler değil, ayrı süreç olarak çalışan çalışma zamanı imajlarıdır.
+- Eclipse Temurin 21 JRE (GPLv2 + Classpath Exception; PRD 12.3 gereği çalışma zamanı)
+- PostgreSQL 18 (PostgreSQL License)
+- Nginx (BSD 2-Clause)
+- Certbot (Apache License 2.0)
+- Node.js 22 ve Maven 3.9 (yalnızca imaj derlemesinde; MIT, Apache License 2.0)

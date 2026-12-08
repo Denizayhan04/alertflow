@@ -62,6 +62,10 @@ public class TimelineEntry {
 		this.publicMessage = publicMessage;
 	}
 
+	public long getIncidentId() {
+		return this.incidentId;
+	}
+
 	public TimelineType getType() {
 		return this.type;
 	}

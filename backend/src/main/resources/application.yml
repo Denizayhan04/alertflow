@@ -63,6 +63,10 @@ server:
     include-message: never
 
 management:
+  # SMTP geçici olarak erişilemezse uygulama sağlıksız sayılmasın; e-posta hataları yeniden denenir (6.5).
+  health:
+    mail:
+      enabled: false
   endpoints:
     web:
       exposure:

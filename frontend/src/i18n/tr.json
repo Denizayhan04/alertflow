@@ -268,5 +268,17 @@
   "account.waiting": "Bağlantı bekleniyor…",
   "account.newCode": "Yeni kod al",
   "account.passwordLater": "Parola değiştirme sonraki fazda eklenecek.",
-  "account.profile": "{name} · {email}"
+  "account.profile": "{name} · {email}",
+  "statusPage.services": "Servisler",
+  "statusPage.ongoing": "Süren olaylar",
+  "statusPage.recent": "Son 30 gün",
+  "statusPage.noRecent": "Son 30 günde olay yaşanmadı.",
+  "statusPage.started": "Başlangıç: {time}",
+  "statusPage.resolved": "{start} – {end}",
+  "statusPage.lastUpdated": "Son güncelleme: {time}",
+  "statusPage.refreshNote": "60 sn'de bir yenilenir.",
+  "statusPage.stale": "Durum bilgisi şu an güncellenemiyor.",
+  "statusPage.subscribe": "Abone Ol",
+  "statusPage.subscribeLater": "Durum bildirimlerine abonelik sonraki fazda eklenecek.",
+  "statusPage.back": "Durum sayfasına dön"
 }

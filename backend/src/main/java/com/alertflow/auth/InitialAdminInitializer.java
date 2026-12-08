@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.env.Environment;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
@@ -29,8 +30,11 @@ class InitialAdminInitializer implements ApplicationRunner {
 
 	private final Messages messages;
 
+	private final Environment environment;
+
 	InitialAdminInitializer(UserAccountService users, PasswordEncoder passwordEncoder, AlertFlowProperties properties,
-			Messages messages) {
+			Messages messages, Environment environment) {
+		this.environment = environment;
 		this.users = users;
 		this.passwordEncoder = passwordEncoder;
 		this.properties = properties;
@@ -44,6 +48,11 @@ class InitialAdminInitializer implements ApplicationRunner {
 		}
 		AlertFlowProperties.InitialAdmin initial = this.properties.initialAdmin();
 		if (initial == null || !StringUtils.hasText(initial.email()) || !StringUtils.hasText(initial.password())) {
+			if (this.environment.matchesProfiles("prod")) {
+				// İlk kurulumda yönetici olmadan panele kimse giremez; prod'da açılmayı reddet.
+				throw new IllegalStateException(
+						"Veritabanında kullanıcı yok: prod'da INITIAL_ADMIN_EMAIL ve INITIAL_ADMIN_PASSWORD zorunlu.");
+			}
 			log.warn("Veritabanında kullanıcı yok ve INITIAL_ADMIN_EMAIL / INITIAL_ADMIN_PASSWORD tanımlı değil. "
 					+ "Panele giriş yapılamaz.");
 			return;

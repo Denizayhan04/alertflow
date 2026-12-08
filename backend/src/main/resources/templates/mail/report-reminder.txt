@@ -1,0 +1,5 @@
+Merhaba [(${firstName})],
+
+[(${number})] ([(${title})]) olayı 72 saatten uzun süre önce kapandı, ancak olay raporu henüz yayımlanmadı.
+
+Raporu tamamlamak için: [(${link})]

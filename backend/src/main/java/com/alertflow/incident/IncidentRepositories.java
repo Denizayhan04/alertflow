@@ -28,6 +28,14 @@ interface IncidentRepository extends JpaRepository<Incident, Long> {
 
 	Optional<Incident> findByNumber(long number);
 
+	/** FR-4.7.7: kapanışı eşikten eski, hatırlatması gitmemiş olaylar. Rapor durumu çağıranda süzülür. */
+	@Query("select i from Incident i where i.status = com.alertflow.incident.IncidentStatus.RESOLVED and i.resolvedAt < :before and i.reportReminderSent = false and i.acknowledgedBy is not null")
+	List<Incident> findReportReminderCandidates(Instant before);
+
+	@Modifying
+	@Query("update Incident i set i.reportReminderSent = true where i.id = :id")
+	int markReportReminderSent(long id);
+
 	/** Güncelleme ve kapatma aynı olay üzerinde sırayla çalışsın (4.5-A4). */
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
 	@Query("select i from Incident i where i.number = :number")

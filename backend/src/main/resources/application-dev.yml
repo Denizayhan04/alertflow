@@ -15,3 +15,8 @@ alertflow:
   initial-admin:
     email: ${INITIAL_ADMIN_EMAIL:admin@alertflow.local}
     password: ${INITIAL_ADMIN_PASSWORD:Yonetici2026}
+  # Demo ve elle deneme için 1 "dakika" = 1 saniye (PRD 12.5, D13).
+  escalation:
+    seconds-per-minute: ${ESCALATION_SECONDS_PER_MINUTE:1}
+  # Yalnızca yerel geliştirme imzası; prod'da APP_SIGNING_SECRET zorunlu (1d).
+  signing-secret: ${APP_SIGNING_SECRET:yerel-gelistirme-imza-anahtari-prodda-kullanma}

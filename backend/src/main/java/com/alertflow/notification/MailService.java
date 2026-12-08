@@ -78,6 +78,16 @@ public class MailService {
 
 	private void sendNow(String to, String subject, String template, Map<String, Object> variables) {
 		try {
+			deliver(to, subject, template, variables);
+		}
+		catch (RuntimeException ex) {
+			log.error("E-posta gönderilemedi: şablon={}", template, ex);
+		}
+	}
+
+	/** Hemen gönderir; başarısızlıkta istisna atar (bildirim yeniden denemesi için, PRD 6.6). */
+	public void deliver(String to, String subject, String template, Map<String, Object> variables) {
+		try {
 			Context context = new Context(Messages.TR);
 			context.setVariables(variables);
 			String html = this.engine.process(template + ".html", context);
@@ -90,9 +100,8 @@ public class MailService {
 			helper.setText(text, html);
 			this.sender.send(message);
 		}
-		catch (Exception ex) {
-			// SMTP yeniden deneme kuralı (6.6) 1b'de olay bildirimleriyle birlikte eklenecek.
-			log.error("E-posta gönderilemedi: şablon={}", template, ex);
+		catch (jakarta.mail.MessagingException ex) {
+			throw new IllegalStateException(ex);
 		}
 	}
 

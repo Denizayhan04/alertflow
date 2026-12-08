@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -33,10 +35,12 @@ class PolicyController {
 		this.currentUser = currentUser;
 	}
 
-	record LevelRequest(int waitMinutes, Set<Long> targetUserIds) {
+	record LevelRequest(@NotNull(message = "{validation.required}") Integer waitMinutes, Set<Long> targetUserIds) {
 	}
 
-	record PolicyRequest(int finalLevelRepeatCount, List<LevelRequest> levels, boolean confirmSingleLevel) {
+	record PolicyRequest(@NotNull(message = "{validation.required}") Integer finalLevelRepeatCount,
+			@NotNull(message = "{validation.required}") List<@Valid @NotNull LevelRequest> levels,
+			boolean confirmSingleLevel) {
 	}
 
 	record Person(long id, String name) {
@@ -55,9 +59,8 @@ class PolicyController {
 	}
 
 	@PutMapping
-	PolicyResponse update(@PathVariable long serviceId, @RequestBody PolicyRequest body) {
-		List<PolicyService.LevelCommand> levels = body.levels() == null ? List.of()
-				: body.levels().stream().map(l -> new PolicyService.LevelCommand(l.waitMinutes(), l.targetUserIds())).toList();
+	PolicyResponse update(@PathVariable long serviceId, @Valid @RequestBody PolicyRequest body) {
+		List<PolicyService.LevelCommand> levels = body.levels().stream().map(l -> new PolicyService.LevelCommand(l.waitMinutes(), l.targetUserIds())).toList();
 		long actor = this.currentUser.currentUserId().orElseThrow();
 		return response(this.policies.update(serviceId, body.finalLevelRepeatCount(), levels, body.confirmSingleLevel(), actor));
 	}

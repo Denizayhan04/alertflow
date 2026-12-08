@@ -7,21 +7,35 @@ import jakarta.mail.Message;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimeMultipart;
 import jakarta.mail.Part;
+import org.springframework.mail.MailSendException;
 import org.springframework.mail.javamail.JavaMailSenderImpl;
 
 /** SMTP'ye gitmeden gönderilen e-postaları biriktirir. */
 public class CapturingMailSender extends JavaMailSenderImpl {
 
-	public record Mail(String to, String subject, String text) {
+	/** {@code atMillis}: gönderildiği sistem zamanı (yükseltme sapması ölçümü için). */
+	public record Mail(String to, String subject, String text, long atMillis) {
 	}
 
 	private final List<Mail> sent = new ArrayList<>();
 
+	private int failures;
+
+	/** Sonraki {@code n} gönderim SMTP hatasıyla başarısız olur. */
+	public synchronized void failNext(int n) {
+		this.failures = n;
+	}
+
 	@Override
 	protected synchronized void doSend(MimeMessage[] messages, Object[] originals) {
+		if (this.failures > 0) {
+			this.failures--;
+			throw new MailSendException("sahte SMTP hatası");
+		}
 		for (MimeMessage m : messages) {
 			try {
-				this.sent.add(new Mail(m.getRecipients(Message.RecipientType.TO)[0].toString(), m.getSubject(), text(m)));
+				this.sent.add(new Mail(m.getRecipients(Message.RecipientType.TO)[0].toString(), m.getSubject(), text(m),
+						System.currentTimeMillis()));
 			}
 			catch (Exception ex) {
 				throw new IllegalStateException(ex);
@@ -44,6 +58,7 @@ public class CapturingMailSender extends JavaMailSenderImpl {
 
 	public synchronized void clear() {
 		this.sent.clear();
+		this.failures = 0;
 	}
 
 	private static String text(Part part) throws Exception {

@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -68,7 +70,7 @@ class OnCallController {
 			List<SwapResponse> swaps, RotationResponse rotation, List<Person> eligible) {
 	}
 
-	record RotationRequest(int handoverDay, LocalTime handoverTime, LocalDate startDate, List<Long> memberUserIds,
+	record RotationRequest(@NotNull(message = "{validation.required}") Integer handoverDay, LocalTime handoverTime, LocalDate startDate, List<Long> memberUserIds,
 			boolean confirmGaps) {
 
 		OnCallService.RotationCommand command() {
@@ -110,13 +112,13 @@ class OnCallController {
 	}
 
 	@PostMapping("/api/v1/admin/teams/{id}/rotation/preview")
-	List<SegmentResponse> preview(@PathVariable long id, @RequestBody RotationRequest body) {
+	List<SegmentResponse> preview(@PathVariable long id, @Valid @RequestBody RotationRequest body) {
 		List<OnCallCalculator.Segment> segments = this.onCall.previewRotation(id, body.command());
 		return segments(segments, this.users.findByIds(body.memberUserIds()));
 	}
 
 	@PutMapping("/api/v1/admin/teams/{id}/rotation")
-	RotationResponse saveRotation(@PathVariable long id, @RequestBody RotationRequest body) {
+	RotationResponse saveRotation(@PathVariable long id, @Valid @RequestBody RotationRequest body) {
 		RotationVersion saved = this.onCall.saveRotation(id, body.command(), actor());
 		return rotation(saved, this.users.findByIds(saved.getMemberUserIds()));
 	}

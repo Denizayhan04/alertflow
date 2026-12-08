@@ -33,6 +33,11 @@ interface IncidentRepository extends JpaRepository<Incident, Long> {
 	@Query("select i from Incident i where i.number = :number")
 	Optional<Incident> lockByNumber(long number);
 
+	/** Yükseltme adımı ile üstlenme sırayla çalışsın; aksi halde eski durum üstlenmenin üzerine yazılır. */
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("select i from Incident i where i.id = :id")
+	Optional<Incident> lockById(long id);
+
 	/** Üstlenme yarışı (FR-4.4.5, PRD 16): yalnızca TRIGGERED olay üstlenilir; etkilenen satır sayısı döner. */
 	@Modifying(clearAutomatically = true, flushAutomatically = true)
 	@Query("update Incident i set i.status = com.alertflow.incident.IncidentStatus.ACKNOWLEDGED, i.acknowledgedAt = :at, i.acknowledgedBy = :userId where i.id = :id and i.status = com.alertflow.incident.IncidentStatus.TRIGGERED")

@@ -317,6 +317,10 @@ public class IncidentActionService {
 					user.getId(), null, null));
 			this.incidentService.recomputeServiceStatus(incident.getServiceId());
 		}
+		if (message != null) {
+			this.events.publishEvent(
+					new IncidentEvents.PublicMessagePublished(incident.getServiceId(), command.stage(), message, now));
+		}
 		this.audit.record(AuditAction.INCIDENT_UPDATED, user.getId(), null, "INCIDENT", incident.displayNumber(),
 				Map.of("stage", command.stage().name()));
 	}
@@ -352,6 +356,8 @@ public class IncidentActionService {
 				closing));
 		this.incidentService.recomputeServiceStatus(incident.getServiceId());
 		this.events.publishEvent(new IncidentEvents.EscalationStopped(incident.getId()));
+		this.events.publishEvent(new IncidentEvents.PublicMessagePublished(incident.getServiceId(),
+				IncidentStatus.RESOLVED, closing, now));
 		this.audit.record(AuditAction.INCIDENT_RESOLVED, user.getId(), null, "INCIDENT", incident.displayNumber(),
 				null);
 	}

@@ -87,6 +87,12 @@ public class MailService {
 
 	/** Hemen gönderir; başarısızlıkta istisna atar (bildirim yeniden denemesi için, PRD 6.6). */
 	public void deliver(String to, String subject, String template, Map<String, Object> variables) {
+		deliver(to, subject, template, variables, Map.of());
+	}
+
+	/** Ek başlıklarla hemen gönderir (ör. List-Unsubscribe, FR-4.10.5). */
+	public void deliver(String to, String subject, String template, Map<String, Object> variables,
+			Map<String, String> headers) {
 		try {
 			Context context = new Context(Messages.TR);
 			context.setVariables(variables);
@@ -98,6 +104,9 @@ public class MailService {
 			helper.setTo(to);
 			helper.setSubject(subject);
 			helper.setText(text, html);
+			for (Map.Entry<String, String> h : headers.entrySet()) {
+				message.addHeader(h.getKey(), h.getValue());
+			}
 			this.sender.send(message);
 		}
 		catch (jakarta.mail.MessagingException ex) {

@@ -24,4 +24,11 @@ public final class IncidentEvents {
 	public record Acknowledged(long incidentId, long userId, String via) {
 	}
 
+	/**
+	 * Kamuya açık mesaj yayımlandı: durum güncellemesi veya kapanış mesajı (FR-4.5.8, FR-4.6.6). Commit sonrasında
+	 * abonelere e-posta gider. İç not ve kişi adı taşımaz (BR-10).
+	 */
+	public record PublicMessagePublished(long serviceId, IncidentStatus stage, String message, java.time.Instant at) {
+	}
+
 }

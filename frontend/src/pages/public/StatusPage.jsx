@@ -4,6 +4,7 @@ import { api } from '../../api/client'
 import { ImpactBadge } from '../../components/badges'
 import { t } from '../../i18n'
 import { formatDateTime, formatTime } from '../../utils/format'
+import { SubscribeConfirmPage, SubscribePage, UnsubscribePage } from './SubscriptionPages'
 
 const BANNER = {
   OPERATIONAL: 'badge-ok',
@@ -22,7 +23,9 @@ export default function StatusPage() {
       <p className="brand">AlertFlow</p>
       <Routes>
         <Route index element={<Status />} />
-        <Route path="abone" element={<SubscribeLater />} />
+        <Route path="abone" element={<SubscribePage />} />
+        <Route path="abonelik-onay" element={<SubscribeConfirmPage />} />
+        <Route path="abonelik-iptal" element={<UnsubscribePage />} />
       </Routes>
     </main>
   )
@@ -125,16 +128,6 @@ function Status() {
           </p>
         </div>
       )}
-    </>
-  )
-}
-
-function SubscribeLater() {
-  return (
-    <>
-      <h1>{t('statusPage.subscribe')}</h1>
-      <p className="muted">{t('statusPage.subscribeLater')}</p>
-      <Link to="/durum">{t('statusPage.back')}</Link>
     </>
   )
 }

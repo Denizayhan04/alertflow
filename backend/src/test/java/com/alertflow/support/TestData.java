@@ -10,6 +10,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.alertflow.admin.Role;
 import com.alertflow.auth.LoginRateLimiter;
+import com.alertflow.statuspage.SubscriptionRateLimiter;
 
 /** Test verisi: tabloları temizler, kullanıcı ekler. */
 public class TestData {
@@ -30,14 +31,17 @@ public class TestData {
 
 	private final LoginRateLimiter rateLimiter;
 
+	private final SubscriptionRateLimiter subscriptionRateLimiter;
+
 	private String passwordHash;
 
 	private String tables;
 
 	TestData(JdbcTemplate jdbc, PasswordEncoder encoder, MutableClock clock, CapturingMailSender mail,
-			Scheduler scheduler, FakeTelegram telegram, LoginRateLimiter rateLimiter) {
+			Scheduler scheduler, FakeTelegram telegram, LoginRateLimiter rateLimiter, SubscriptionRateLimiter subscriptionRateLimiter) {
 		this.telegram = telegram;
 		this.rateLimiter = rateLimiter;
+		this.subscriptionRateLimiter = subscriptionRateLimiter;
 		this.scheduler = scheduler;
 		this.jdbc = jdbc;
 		this.encoder = encoder;
@@ -61,6 +65,7 @@ public class TestData {
 		this.mail.clear();
 		this.telegram.clear();
 		this.rateLimiter.reset();
+		this.subscriptionRateLimiter.reset();
 		if (this.tables == null) {
 			this.tables = String.join(", ", this.jdbc.queryForList("""
 					select tablename from pg_tables where schemaname = 'public'

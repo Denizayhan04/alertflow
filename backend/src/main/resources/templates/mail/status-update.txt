@@ -1,0 +1,8 @@
+[(${serviceName})]: [(${stage})]
+[(${at})]
+
+[(${message})]
+
+Durum sayfası: [(${statusLink})]
+
+Bu e-postaları artık almak istemiyorsanız abonelikten çıkın: [(${unsubscribeLink})]

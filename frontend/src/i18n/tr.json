@@ -276,7 +276,6 @@
   "statusPage.refreshNote": "60 sn'de bir yenilenir.",
   "statusPage.stale": "Durum bilgisi şu an güncellenemiyor.",
   "statusPage.subscribe": "Abone Ol",
-  "statusPage.subscribeLater": "Durum bildirimlerine abonelik sonraki fazda eklenecek.",
   "statusPage.back": "Durum sayfasına dön",
   "passwordReset.title": "Parolamı unuttum",
   "passwordReset.intro": "Hesabınızın e-posta adresini yazın. Kayıtlı bir hesapsa parola sıfırlama bağlantısı göndereceğiz.",
@@ -341,5 +340,18 @@
   "history.person": "Kişi",
   "history.onCallHours": "Nöbet saati",
   "history.notifications": "Yükseltme bildirimi",
-  "history.nightNotifications": "Gece bildirimi"
+  "history.nightNotifications": "Gece bildirimi",
+  "subscription.email": "E-posta adresi",
+  "subscription.services": "Hangi servisler için bildirim almak istiyorsunuz?",
+  "subscription.allServices": "Tüm servisler",
+  "subscription.someServices": "Seçtiğim servisler",
+  "subscription.kvkk": "Aydınlatma metnini okudum ve onaylıyorum.",
+  "subscription.sent": "E-posta adresinize bir onay bağlantısı gönderdik.",
+  "subscription.confirmTitle": "Aboneliği onayla",
+  "subscription.confirm": "Aboneliği onayla",
+  "subscription.confirmed": "Aboneliğiniz onaylandı",
+  "subscription.unsubscribeTitle": "Abonelikten çık",
+  "subscription.unsubscribeIntro": "{email} adresine giden durum bildirimlerini durdurmak için aşağıdaki düğmeye basın. Adresiniz sistemden silinir.",
+  "subscription.unsubscribe": "Abonelikten çık",
+  "subscription.unsubscribed": "Abonelikten çıktınız. E-posta adresiniz silindi."
 }

@@ -1,0 +1,7 @@
+Merhaba,
+
+AlertFlow durum bildirimlerine abone olmak için bir istek aldık. Aboneliği onaylamak için aşağıdaki bağlantıyı açın. Bağlantı 24 saat geçerlidir ve tek kullanımlıktır.
+
+[(${link})]
+
+Bu isteği siz yapmadıysanız bu e-postayı dikkate almayın; onaylanmayan istek 24 saat sonra silinir.

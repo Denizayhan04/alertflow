@@ -13,8 +13,11 @@ import org.springframework.mail.javamail.JavaMailSenderImpl;
 /** SMTP'ye gitmeden gönderilen e-postaları biriktirir. */
 public class CapturingMailSender extends JavaMailSenderImpl {
 
-	/** {@code atMillis}: gönderildiği sistem zamanı (yükseltme sapması ölçümü için). */
-	public record Mail(String to, String subject, String text, long atMillis) {
+	/**
+	 * {@code atMillis}: gönderildiği sistem zamanı (yükseltme sapması ölçümü için). {@code listUnsubscribe}: başlık
+	 * değeri ya da null (FR-4.10.5).
+	 */
+	public record Mail(String to, String subject, String text, long atMillis, String listUnsubscribe) {
 	}
 
 	private final List<Mail> sent = new ArrayList<>();
@@ -35,7 +38,7 @@ public class CapturingMailSender extends JavaMailSenderImpl {
 		for (MimeMessage m : messages) {
 			try {
 				this.sent.add(new Mail(m.getRecipients(Message.RecipientType.TO)[0].toString(), m.getSubject(), text(m),
-						System.currentTimeMillis()));
+						System.currentTimeMillis(), m.getHeader("List-Unsubscribe", null)));
 			}
 			catch (Exception ex) {
 				throw new IllegalStateException(ex);

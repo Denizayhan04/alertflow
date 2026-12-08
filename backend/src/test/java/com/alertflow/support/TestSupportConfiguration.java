@@ -33,8 +33,9 @@ public class TestSupportConfiguration {
 	TestData testData(org.springframework.jdbc.core.JdbcTemplate jdbc,
 			org.springframework.security.crypto.password.PasswordEncoder encoder, MutableClock clock,
 			CapturingMailSender mail, org.quartz.Scheduler scheduler, FakeTelegram telegram,
-			com.alertflow.auth.LoginRateLimiter rateLimiter) {
-		return new TestData(jdbc, encoder, clock, mail, scheduler, telegram, rateLimiter);
+			com.alertflow.auth.LoginRateLimiter rateLimiter,
+			com.alertflow.statuspage.SubscriptionRateLimiter subscriptionRateLimiter) {
+		return new TestData(jdbc, encoder, clock, mail, scheduler, telegram, rateLimiter, subscriptionRateLimiter);
 	}
 
 }

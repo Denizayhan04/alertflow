@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<body style="font-family: Arial, sans-serif; color: #1b1f24;">
+<p><strong th:text="${serviceName}">Servis</strong>: <span th:text="${stage}">Aşama</span></p>
+<p style="color:#545d69;font-size:13px;" th:text="${at}">21.12.2026 03:14</p>
+<p style="white-space: pre-line;" th:text="${message}">Mesaj</p>
+<p><a th:href="${statusLink}">Durum sayfasını aç</a></p>
+<p style="color:#545d69;font-size:13px;">Bu e-postaları artık almak istemiyorsanız <a th:href="${unsubscribeLink}">abonelikten çıkın</a>.</p>
+</body>
+</html>

@@ -48,6 +48,9 @@ class Notification {
 	@Column(name = "sent_at")
 	private Instant sentAt;
 
+	@Column(name = "telegram_message_id")
+	private Long telegramMessageId;
+
 	protected Notification() {
 	}
 
@@ -55,6 +58,12 @@ class Notification {
 		this.status = "SENT";
 		this.sentAt = at;
 		this.error = null;
+	}
+
+	/** Telegram: üstlenince güncellenecek mesajın kimliği (PRD 7.4). */
+	void sentTelegram(Instant at, long messageId) {
+		sent(at);
+		this.telegramMessageId = messageId;
 	}
 
 	void failed(String error) {
@@ -82,6 +91,14 @@ class Notification {
 
 	long getUserId() {
 		return this.userId;
+	}
+
+	int getAttempt() {
+		return this.attempt;
+	}
+
+	Long getTelegramMessageId() {
+		return this.telegramMessageId;
 	}
 
 	int getLevel() {

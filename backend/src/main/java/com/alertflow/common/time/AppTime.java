@@ -22,6 +22,13 @@ public final class AppTime {
 		return instant == null ? "" : DISPLAY.format(instant.atZone(ZONE));
 	}
 
+	private static final java.time.format.DateTimeFormatter CLOCK = java.time.format.DateTimeFormatter.ofPattern("HH:mm");
+
+	/** Mesajlardaki saat: HH:mm, Europe/Istanbul ("OLY-142 üstlenildi (03:15)"). */
+	public static String clock(Instant instant) {
+		return instant == null ? "" : CLOCK.format(instant.atZone(ZONE));
+	}
+
 	/** Formdan gelen yerel (Europe/Istanbul) tarih-saat. */
 	public static Instant fromLocal(java.time.LocalDateTime local) {
 		return local == null ? null : local.atZone(ZONE).toInstant();

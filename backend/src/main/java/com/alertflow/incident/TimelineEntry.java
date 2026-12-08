@@ -33,6 +33,17 @@ public class TimelineEntry {
 	@Column(nullable = false, length = 2000)
 	private String description;
 
+	@Column(name = "actor_user_id")
+	private Long actorUserId;
+
+	@Enumerated(EnumType.STRING)
+	@Column(length = 20)
+	private IncidentStatus stage;
+
+	/** Kamuya açık mesaj (FR-4.5.4, FR-4.6.6); durum sayfası 1d'de bunu gösterir. */
+	@Column(name = "public_message", length = 500)
+	private String publicMessage;
+
 	protected TimelineEntry() {
 	}
 
@@ -41,6 +52,14 @@ public class TimelineEntry {
 		this.occurredAt = occurredAt;
 		this.type = type;
 		this.description = description;
+	}
+
+	TimelineEntry(long incidentId, Instant occurredAt, TimelineType type, String description, Long actorUserId,
+			IncidentStatus stage, String publicMessage) {
+		this(incidentId, occurredAt, type, description);
+		this.actorUserId = actorUserId;
+		this.stage = stage;
+		this.publicMessage = publicMessage;
 	}
 
 	public TimelineType getType() {
@@ -53,6 +72,14 @@ public class TimelineEntry {
 
 	public Instant getOccurredAt() {
 		return this.occurredAt;
+	}
+
+	public IncidentStatus getStage() {
+		return this.stage;
+	}
+
+	public String getPublicMessage() {
+		return this.publicMessage;
 	}
 
 }

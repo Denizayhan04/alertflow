@@ -25,12 +25,15 @@ public class TestData {
 
 	private final Scheduler scheduler;
 
+	private final FakeTelegram telegram;
+
 	private String passwordHash;
 
 	private String tables;
 
 	TestData(JdbcTemplate jdbc, PasswordEncoder encoder, MutableClock clock, CapturingMailSender mail,
-			Scheduler scheduler) {
+			Scheduler scheduler, FakeTelegram telegram) {
+		this.telegram = telegram;
 		this.scheduler = scheduler;
 		this.jdbc = jdbc;
 		this.encoder = encoder;
@@ -52,6 +55,7 @@ public class TestData {
 			throw new IllegalStateException(ex);
 		}
 		this.mail.clear();
+		this.telegram.clear();
 		if (this.tables == null) {
 			this.tables = String.join(", ", this.jdbc.queryForList("""
 					select tablename from pg_tables where schemaname = 'public'
@@ -113,6 +117,10 @@ public class TestData {
 			this.jdbc.update("insert into user_role (user_id, role) values (?, ?)", id, role.name());
 		}
 		return id;
+	}
+
+	public void linkTelegram(long userId, long chatId) {
+		this.jdbc.update("update app_user set telegram_chat_id = ? where id = ?", chatId, userId);
 	}
 
 	public void setStatus(long userId, String status) {

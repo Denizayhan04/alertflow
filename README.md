@@ -59,4 +59,15 @@ Backend testleri Testcontainers ile gerçek PostgreSQL 18 kullanır; Docker'ın 
 
 Tüm değişkenler ve açıklamaları [.env.example](.env.example) dosyasındadır (PRD 12.2). `.env` dosyası git'e girmez.
 
+### Telegram (dev)
+
+Dev profili depo kökündeki `.env.local` dosyasını okur (git'e girmez, `.gitignore`: `.env.*`). Bot token'ını ve kullanıcı adını oraya yazın:
+
+```properties
+TELEGRAM_BOT_TOKEN=<BotFather'dan alınan token>
+TELEGRAM_BOT_USERNAME=<bot kullanıcı adı, @ olmadan>
+```
+
+Token boşsa Telegram kapalıdır ve bildirimler yalnızca e-postayla gider. Bot long polling kullanır; dışarıdan erişilebilir bir adres gerekmez. Bağlamak için panelde Hesabım > "Telegram'ı Bağla".
+
 API belgesi dev ortamında http://localhost:8080/api/docs adresindedir; prod'da yalnızca Sistem Yöneticisi erişir.

@@ -45,10 +45,16 @@ public class GlobalExceptionHandler {
 	}
 
 	@ExceptionHandler(ApiException.class)
-	ResponseEntity<ApiError> handleApi(ApiException ex) {
+	ResponseEntity<ApiError> handleApi(ApiException ex, HttpServletRequest request) {
+		if (ex.code() == ErrorCode.YETKISIZ) {
+			// Servis katmanındaki alan kontrolü reddetti (FR-4.1.6, 4.1-A3).
+			this.auditService.recordCurrent(AuditAction.ACCESS_DENIED, request, "REQUEST",
+					request.getMethod() + " " + request.getRequestURI());
+		}
 		Map<String, String> fields = new LinkedHashMap<>();
 		ex.fieldErrors().forEach((field, key) -> fields.put(field, this.messages.get(key)));
-		return respond(new ApiError(ex.code(), this.messages.get(ex.messageKey()), fields, null, ex.detail()));
+		return respond(new ApiError(ex.code(), this.messages.get(ex.messageKey(), ex.messageArgs()), fields, null,
+				ex.detail()));
 	}
 
 	@ExceptionHandler(MethodArgumentNotValidException.class)

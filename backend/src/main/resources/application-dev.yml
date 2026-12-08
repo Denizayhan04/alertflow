@@ -1,5 +1,10 @@
 # Geliştirme profili: deploy/docker-compose.dev.yml ile (PostgreSQL 5433, Mailpit 1025)
 spring:
+  # Git'e girmeyen yerel gizli bilgiler (TELEGRAM_BOT_TOKEN vb.); backend/ veya depo kökünden çalıştırılabilir.
+  config:
+    import:
+      - optional:file:../.env.local[.properties]
+      - optional:file:./.env.local[.properties]
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:alertflow}
     username: ${DB_USER:alertflow}

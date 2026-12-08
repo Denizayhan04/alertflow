@@ -1,9 +1,6 @@
 package com.alertflow.notification;
 
-import org.springframework.stereotype.Component;
-
-/** 1c'ye kadar Telegram kapalı. */
-@Component
+/** {@code TELEGRAM_BOT_TOKEN} boşken: Telegram kapalı, yalnızca e-posta gider (PRD 6.6). */
 class NoopTelegramSender implements TelegramSender {
 
 	@Override
@@ -12,8 +9,25 @@ class NoopTelegramSender implements TelegramSender {
 	}
 
 	@Override
-	public long send(long chatId, String text, String ackToken) {
-		throw new UnsupportedOperationException("Telegram henüz yapılandırılmadı");
+	public long sendIncident(long chatId, String text, String ackToken) {
+		throw new IllegalStateException("Telegram yapılandırılmadı");
+	}
+
+	@Override
+	public void sendText(long chatId, String text) {
+		throw new IllegalStateException("Telegram yapılandırılmadı");
+	}
+
+	@Override
+	public void editText(long chatId, long messageId, String text) {
+	}
+
+	@Override
+	public void removeButton(long chatId, long messageId) {
+	}
+
+	@Override
+	public void answerCallback(String callbackQueryId, String text) {
 	}
 
 }

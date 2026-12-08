@@ -16,6 +16,9 @@ import { ServicesPage } from './pages/admin/ServicesPage'
 import { TeamDetailPage } from './pages/admin/TeamDetailPage'
 import { TeamsPage } from './pages/admin/TeamsPage'
 import { UsersPage } from './pages/admin/UsersPage'
+import { IncidentsPage } from './pages/incidents/IncidentsPage'
+import { IncidentDetailPage } from './pages/incidents/IncidentDetailPage'
+import { AccountPage } from './pages/AccountPage'
 
 const { SYSTEM_ADMIN: SA, SUPERVISOR: SUP } = ROLES
 
@@ -48,8 +51,8 @@ export default function PanelApp() {
           }
         >
           <Route index element={<Navigate to="/olaylar" replace />} />
-          <Route path="olaylar" element={<PlaceholderPage titleKey="menu.incidents" />} />
-          <Route path="olaylar/:number" element={<PlaceholderPage titleKey="menu.incidents" />} />
+          <Route path="olaylar" element={<IncidentsPage />} />
+          <Route path="olaylar/:number" element={<IncidentDetailPage />} />
           <Route path="nobet" element={<OnCallPage />} />
           <Route
             path="gecmis"
@@ -74,7 +77,7 @@ export default function PanelApp() {
               }
             />
           ))}
-          <Route path="hesabim" element={<PlaceholderPage titleKey="menu.account" />} />
+          <Route path="hesabim" element={<AccountPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

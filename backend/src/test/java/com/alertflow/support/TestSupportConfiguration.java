@@ -24,10 +24,16 @@ public class TestSupportConfiguration {
 	}
 
 	@Bean
+	@Primary
+	FakeTelegram fakeTelegram() {
+		return new FakeTelegram();
+	}
+
+	@Bean
 	TestData testData(org.springframework.jdbc.core.JdbcTemplate jdbc,
 			org.springframework.security.crypto.password.PasswordEncoder encoder, MutableClock clock,
-			CapturingMailSender mail, org.quartz.Scheduler scheduler) {
-		return new TestData(jdbc, encoder, clock, mail, scheduler);
+			CapturingMailSender mail, org.quartz.Scheduler scheduler, FakeTelegram telegram) {
+		return new TestData(jdbc, encoder, clock, mail, scheduler, telegram);
 	}
 
 }

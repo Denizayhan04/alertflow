@@ -18,9 +18,16 @@ public class TestSupportConfiguration {
 	}
 
 	@Bean
+	@Primary
+	CapturingMailSender capturingMailSender() {
+		return new CapturingMailSender();
+	}
+
+	@Bean
 	TestData testData(org.springframework.jdbc.core.JdbcTemplate jdbc,
-			org.springframework.security.crypto.password.PasswordEncoder encoder, MutableClock clock) {
-		return new TestData(jdbc, encoder, clock);
+			org.springframework.security.crypto.password.PasswordEncoder encoder, MutableClock clock,
+			CapturingMailSender mail) {
+		return new TestData(jdbc, encoder, clock, mail);
 	}
 
 }

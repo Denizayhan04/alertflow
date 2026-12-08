@@ -1,0 +1,8 @@
+Merhaba [(${firstName})],
+
+[(${teamName})] ekibinin nöbet takviminde bir takas tanımlandı.
+
+Aralık: [(${range})]
+Nöbeti devralan: [(${replacementName})]
+
+Nöbet takvimi: [(${link})]

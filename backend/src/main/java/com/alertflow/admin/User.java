@@ -107,6 +107,37 @@ public class User {
 		this.lockedUntil = null;
 	}
 
+	void update(String firstName, String lastName, String email, Set<Role> roles) {
+		this.firstName = firstName;
+		this.lastName = lastName;
+		this.email = normalizeEmail(email);
+		this.roles.clear();
+		this.roles.addAll(roles);
+	}
+
+	void deactivate(Instant now) {
+		this.status = UserStatus.DEACTIVATED;
+		this.deactivatedAt = now;
+	}
+
+	void activate(String passwordHash, Instant now) {
+		this.passwordHash = passwordHash;
+		this.kvkkAcceptedAt = now;
+		this.status = UserStatus.ACTIVE;
+	}
+
+	public String fullName() {
+		return this.firstName + " " + this.lastName;
+	}
+
+	public boolean isActive() {
+		return this.status == UserStatus.ACTIVE;
+	}
+
+	public boolean hasRole(Role role) {
+		return this.roles.contains(role);
+	}
+
 	void setPasswordHash(String passwordHash) {
 		this.passwordHash = passwordHash;
 	}

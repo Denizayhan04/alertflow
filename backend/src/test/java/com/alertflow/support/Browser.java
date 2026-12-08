@@ -45,6 +45,25 @@ public class Browser {
 		return postJsonWithoutCsrf(url, json, true);
 	}
 
+	public MvcResult put(String url, String json) throws Exception {
+		return send(MockMvcRequestBuilders.put(url).contentType(MediaType.APPLICATION_JSON).content(json));
+	}
+
+	public MvcResult patch(String url, String json) throws Exception {
+		return send(MockMvcRequestBuilders.patch(url).contentType(MediaType.APPLICATION_JSON).content(json));
+	}
+
+	public MvcResult delete(String url) throws Exception {
+		return send(MockMvcRequestBuilders.delete(url));
+	}
+
+	private MvcResult send(MockHttpServletRequestBuilder builder) throws Exception {
+		if (this.xsrf == null) {
+			get("/api/v1/auth/me");
+		}
+		return perform(builder.header("X-XSRF-TOKEN", this.xsrf));
+	}
+
 	public MvcResult postJsonWithoutCsrf(String url, String json, boolean sendToken) throws Exception {
 		MockHttpServletRequestBuilder builder = post(url).contentType(MediaType.APPLICATION_JSON).content(json);
 		if (sendToken && this.xsrf != null) {

@@ -27,6 +27,23 @@ public class ApiException extends RuntimeException {
 		this.detail = detail;
 	}
 
+	/** 400: tek alan hatası (UI-4). */
+	public static ApiException field(String field, String messageKey) {
+		return new ApiException(ErrorCode.DOGRULAMA_HATASI, "error.validation", Map.of(field, messageKey), null);
+	}
+
+	public static ApiException conflict(String messageKey) {
+		return new ApiException(ErrorCode.DURUM_CATISMASI, messageKey);
+	}
+
+	public static ApiException conflict(String messageKey, Object detail) {
+		return new ApiException(ErrorCode.DURUM_CATISMASI, messageKey, Map.of(), detail);
+	}
+
+	public static ApiException notFound() {
+		return new ApiException(ErrorCode.BULUNAMADI, "error.notFound");
+	}
+
 	public ErrorCode code() {
 		return this.code;
 	}

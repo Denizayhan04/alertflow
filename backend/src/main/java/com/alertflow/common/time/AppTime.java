@@ -14,6 +14,19 @@ public final class AppTime {
 	private AppTime() {
 	}
 
+	private static final java.time.format.DateTimeFormatter DISPLAY = java.time.format.DateTimeFormatter
+		.ofPattern("dd.MM.yyyy HH:mm");
+
+	/** E-posta ve Telegram metinleri için: dd.MM.yyyy HH:mm, Europe/Istanbul (UI-11, OR-9). */
+	public static String display(Instant instant) {
+		return instant == null ? "" : DISPLAY.format(instant.atZone(ZONE));
+	}
+
+	/** Formdan gelen yerel (Europe/Istanbul) tarih-saat. */
+	public static Instant fromLocal(java.time.LocalDateTime local) {
+		return local == null ? null : local.atZone(ZONE).toInstant();
+	}
+
 	/** API yanıtları için: ISO 8601, Europe/Istanbul farkıyla (IF-10). */
 	public static OffsetDateTime toApi(Instant instant) {
 		return instant == null ? null : instant.atZone(ZONE).toOffsetDateTime();

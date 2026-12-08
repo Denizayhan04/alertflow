@@ -1,0 +1,9 @@
+# Test profili: yükseltmede 1 "dakika" = 1 saniye (PRD 4.3)
+logging:
+  structured:
+    format:
+      console: ""
+
+alertflow:
+  escalation:
+    seconds-per-minute: 1

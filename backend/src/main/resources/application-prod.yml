@@ -1,0 +1,10 @@
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true
+
+alertflow:
+  docs-public: false
+  security:
+    cookie-secure: true

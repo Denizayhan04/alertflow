@@ -23,6 +23,7 @@ Backend
 - Eclipse Angus Mail, Jakarta Mail API (Eclipse Public License 2.0 veya BSD-3-Clause seçeneğiyle kullanılır)
 - Testcontainers (MIT, yalnızca test)
 - JaCoCo (Eclipse Public License 2.0, yalnızca build)
+- ArchUnit (Apache License 2.0, yalnızca test)
 
 Frontend
 --------
